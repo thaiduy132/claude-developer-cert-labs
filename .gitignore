@@ -1,0 +1,16 @@
+# Secrets – KHÔNG BAO GIỜ commit
+.env
+.env.*
+!.env.example
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+
+# Trạng thái tạm của lab
+.last_batch_id
+
+# File cá nhân của Claude Code
+CLAUDE.local.md
+.claude/settings.local.json

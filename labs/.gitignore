@@ -1,0 +1,4 @@
+.env
+.venv/
+.last_batch_id
+__pycache__/
