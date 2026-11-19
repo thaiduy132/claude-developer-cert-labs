@@ -1,13 +1,13 @@
-"""BƯỚC 8 – Vòng lặp tool use thủ công (agentic loop) – BÀI QUAN TRỌNG NHẤT.
+"""STEP 8 - Manual tool-use (agentic) loop - THE MOST IMPORTANT LAB.
 
-Liên quan: parallel tool use, is_error, tool_use_id, strict tools, description tốt (Câu 28).
-⚠️ Dữ liệu thời tiết/tỷ giá là DỮ LIỆU GIẢ để luyện tập.
+Related: parallel tool use, is_error, tool_use_id, strict tools, good descriptions (Question 28).
+⚠️ Weather and exchange-rate data here are FAKE practice data.
 """
 import json
 
 from common import MODEL, client, get_text, header, note
 
-# ---------- Cài đặt tool (code CỦA BẠN chạy, không phải Claude) ----------
+# ---------- Tool implementations (YOUR code runs these, not Claude) ----------
 FAKE_WEATHER = {"hanoi": (24, "light drizzle"), "ho chi minh city": (33, "hot and sunny"), "da nang": (28, "cloudy")}
 ALIASES = {"ha noi": "hanoi", "hcmc": "ho chi minh city", "saigon": "ho chi minh city", "danang": "da nang"}
 
@@ -18,7 +18,7 @@ def get_weather(city: str) -> str:
     if key not in FAKE_WEATHER:
         raise ValueError(f"No data for '{city}'. Supported cities: Hanoi, Ho Chi Minh City, Da Nang.")
     t, desc = FAKE_WEATHER[key]
-    return json.dumps({"city": city, "temp_c": t, "description": desc}, ensure_ascii=False)
+    return json.dumps({"city": city, "temp_c": t, "description": desc})
 
 
 def convert_currency(amount: float, from_currency: str, to_currency: str) -> str:
@@ -29,7 +29,7 @@ def convert_currency(amount: float, from_currency: str, to_currency: str) -> str
 
 TOOL_FUNCS = {"get_weather": get_weather, "convert_currency": convert_currency}
 
-# ---------- Định nghĩa tool gửi cho Claude ----------
+# ---------- Tool definitions sent to Claude ----------
 TOOLS = [
     {
         "name": "get_weather",
@@ -63,56 +63,56 @@ TOOLS = [
     },
 ]
 
-header("VÒNG LẶP AGENT")
+header("AGENT LOOP")
 messages = [{
     "role": "user",
     "content": "What's the weather like today in Hanoi, Ho Chi Minh City and Atlantis? And how much is 150 USD in VND?",
 }]
 
-for turn in range(1, 11):  # luôn có giới hạn số vòng để tránh lặp vô hạn
+for turn in range(1, 11):  # always cap the number of turns to avoid infinite loops
     resp = client.messages.create(
         model=MODEL, max_tokens=4000, tools=TOOLS, messages=messages,
         output_config={"effort": "low"},
     )
-    print(f"\n--- Lượt {turn}: stop_reason = {resp.stop_reason} ---")
+    print(f"\n--- Turn {turn}: stop_reason = {resp.stop_reason} ---")
 
-    # (1) Append NGUYÊN response.content (thinking + text + tool_use)
+    # (1) Append the FULL response.content (thinking + text + tool_use)
     messages.append({"role": "assistant", "content": resp.content})
 
     if resp.stop_reason != "tool_use":
-        print("\n✅ CÂU TRẢ LỜI CUỐI:\n" + get_text(resp))
+        print("\n✅ FINAL ANSWER:\n" + get_text(resp))
         break
 
-    # (2) Chạy TẤT CẢ tool_use trong lượt này
+    # (2) Run ALL tool_use blocks from this turn
     tool_results = []
     for block in resp.content:
         if block.type != "tool_use":
             continue
-        print(f"  🔧 Claude gọi {block.name}({block.input})  [id={block.id}]")
+        print(f"  🔧 Claude calls {block.name}({block.input})  [id={block.id}]")
         try:
             output = TOOL_FUNCS[block.name](**block.input)
             tool_results.append({"type": "tool_result", "tool_use_id": block.id, "content": output})
-            print(f"     ↳ OK: {output}")
+            print(f"     -> OK: {output}")
         except Exception as e:
-            # Lỗi tool: KHÔNG bỏ qua – trả is_error kèm thông báo hữu ích để Claude tự xử lý
+            # Tool error: DON'T drop it - return is_error with a helpful message so Claude can adapt
             tool_results.append({
                 "type": "tool_result", "tool_use_id": block.id,
                 "content": str(e), "is_error": True,
             })
-            print(f"     ↳ ❌ is_error: {e}")
+            print(f"     -> ❌ is_error: {e}")
 
-    # (3) Tất cả tool_result trong MỘT user message
+    # (3) ALL tool_result blocks go in ONE user message
     messages.append({"role": "user", "content": tool_results})
 else:
-    print("⚠️ Hết số vòng cho phép")
+    print("⚠️ Reached the maximum number of turns")
 
-note("Lượt 1 thường có NHIỀU tool_use song song → trả tất cả kết quả trong 1 user message.")
-note("Atlantis lỗi → is_error=True → Claude giải thích cho người dùng thay vì crash.")
-note(f"Tổng số message trong lịch sử: {len(messages)}")
+note("Turn 1 usually contains SEVERAL parallel tool_use blocks -> return all results in 1 user message.")
+note("Atlantis fails -> is_error=True -> Claude explains it to the user instead of crashing.")
+note(f"Total messages in history: {len(messages)}")
 
 print("""
-BÀI TẬP TỰ LÀM:
-  1. Thử tách tool_results thành nhiều user message riêng → quan sát lỗi/khác biệt.
-  2. Thử bỏ qua (không gửi) tool_result của Atlantis → API trả lỗi gì? (gợi ý: 400)
-  3. Rút gọn description của get_weather còn "weather" → Claude còn gọi song song không?
+EXERCISES:
+  1. Split tool_results into several separate user messages -> observe the error/difference.
+  2. Skip (don't send) the tool_result for Atlantis -> what error does the API return? (hint: 400)
+  3. Shorten get_weather's description to just "weather" -> does Claude still call it in parallel?
 """)

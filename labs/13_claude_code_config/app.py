@@ -1,5 +1,5 @@
 def greet(name: str) -> str:
-    return f"Xin chào, {name}!"
+    return f"Hello, {name}!"
 
 
 if __name__ == "__main__":

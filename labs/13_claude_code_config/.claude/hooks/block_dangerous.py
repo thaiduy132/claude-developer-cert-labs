@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""Hook PreToolUse: chặn lệnh Bash nguy hiểm.
+"""PreToolUse hook: block dangerous Bash commands.
 
-Claude Code gửi JSON qua stdin, ví dụ:
+Claude Code sends JSON on stdin, for example:
   {"tool_name": "Bash", "tool_input": {"command": "rm -rf build"}, ...}
-Exit code 0 = cho phép; exit code 2 = CHẶN (stderr được gửi lại cho Claude).
+Exit code 0 = allow; exit code 2 = BLOCK (stderr is sent back to Claude).
 """
 import json
 import re
@@ -21,8 +21,8 @@ BLOCKED_PATTERNS = [
 for pattern in BLOCKED_PATTERNS:
     if re.search(pattern, command):
         print(
-            f"BLOCKED bởi hook PreToolUse: lệnh `{command}` bị cấm theo chính sách dự án. "
-            "Hãy đề xuất cách an toàn hơn cho người dùng.",
+            f"BLOCKED by PreToolUse hook: `{command}` is forbidden by project policy. "
+            "Suggest a safer alternative to the user.",
             file=sys.stderr,
         )
         sys.exit(2)

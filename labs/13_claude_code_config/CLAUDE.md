@@ -1,11 +1,11 @@
-# Dự án Lab 13 (CLAUDE.md của TEAM, được commit vào git)
+# Lab 13 project (TEAM CLAUDE.md, committed to git)
 
-## Lệnh thường dùng
-- Chạy app: `python3 app.py`
+## Common commands
+- Run the app: `python3 app.py`
 
-## Quy ước
-- Mọi câu trả lời và comment trong code viết bằng tiếng Việt.
-- Hàm Python phải có type hints.
+## Conventions
+- Python functions must have type hints.
+- Keep answers short and to the point.
 
-## Lưu ý
-- File `.env` chứa secret và bị chặn đọc bằng permission rule trong `.claude/settings.json`.
+## Notes
+- `.env` contains secrets and is blocked from reading by a permission rule in `.claude/settings.json`.

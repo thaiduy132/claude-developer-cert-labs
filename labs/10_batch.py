@@ -1,9 +1,9 @@
-"""BƯỚC 10 – Message Batches API: rẻ 50%, bất đồng bộ, map kết quả theo custom_id.
+"""STEP 10 - Message Batches API: 50% cheaper, asynchronous, map results by custom_id.
 
-Liên quan: Câu 5, 6.
-Chạy:   python 10_batch.py              → tạo batch mới và chờ kết quả
-        python 10_batch.py <batch_id>   → lấy kết quả của batch đã tạo (nếu lần trước bị ngắt)
-Batch thường xong trong vài phút (tối đa 24h).
+Related: Questions 5, 6.
+Run:   python 10_batch.py              -> create a new batch and wait for results
+       python 10_batch.py <batch_id>   -> fetch results of an existing batch (if a previous run was interrupted)
+Batches usually finish within minutes (at most 24h).
 """
 import sys
 import time
@@ -27,10 +27,10 @@ STATE_FILE = Path(__file__).with_name(".last_batch_id")
 if len(sys.argv) > 1:
     batch_id = sys.argv[1]
 else:
-    header("TẠO BATCH")
+    header("CREATE BATCH")
     batch = client.messages.batches.create(requests=[
         Request(
-            custom_id=f"review-{i:03d}",  # ID duy nhất để map kết quả
+            custom_id=f"review-{i:03d}",  # unique ID used to map results back
             params=MessageCreateParamsNonStreaming(
                 model=MODEL, max_tokens=1000, output_config={"effort": "low"},
                 messages=[{"role": "user", "content":
@@ -45,7 +45,7 @@ else:
     STATE_FILE.write_text(batch_id)
     print("Batch ID:", batch_id, "| status:", batch.processing_status)
 
-header("CHỜ BATCH XỬ LÝ (poll mỗi 15s, Ctrl+C để dừng rồi chạy lại với batch_id)")
+header("WAITING FOR THE BATCH (polling every 15s; Ctrl+C to stop, then rerun with the batch_id)")
 while True:
     b = client.messages.batches.retrieve(batch_id)
     rc = b.request_counts
@@ -55,7 +55,7 @@ while True:
         break
     time.sleep(15)
 
-header("KẾT QUẢ")
+header("RESULTS")
 order = []
 labels = {}
 for result in client.messages.batches.results(batch_id):
@@ -65,9 +65,9 @@ for result in client.messages.batches.results(batch_id):
     else:
         labels[result.custom_id] = f"<{result.result.type}>"  # errored / canceled / expired
 
-print("Thứ tự kết quả trả về:", order)
-note("Thứ tự KHÔNG đảm bảo giống thứ tự gửi → luôn map theo custom_id (Câu 5).\n")
+print("Order results came back in:", order)
+note("The order is NOT guaranteed to match submission order -> always map by custom_id (Question 5).\n")
 for i, text in enumerate(REVIEWS):
     cid = f"review-{i:03d}"
-    print(f"{cid}: {labels.get(cid, '?'):10} ← {text}")
-note("Batch: giảm 50% chi phí, phù hợp việc không cần realtime (eval, xử lý đêm) – Câu 6.")
+    print(f"{cid}: {labels.get(cid, '?'):10} <- {text}")
+note("Batch: 50% cheaper, for work that doesn't need real-time results (evals, nightly jobs) - Question 6.")

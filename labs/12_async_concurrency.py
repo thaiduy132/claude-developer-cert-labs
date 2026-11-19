@@ -1,6 +1,6 @@
-"""BƯỚC 12 – Async + giới hạn concurrency bằng Semaphore (tránh 429).
+"""STEP 12 - Async + limiting concurrency with a Semaphore (avoid 429s).
 
-Liên quan: Câu 12. Domain 2.2 (async).
+Related: Question 12. Domain 2.2 (async).
 """
 import asyncio
 import time
@@ -21,9 +21,9 @@ start = time.perf_counter()
 
 async def ask(i: int, q: str) -> str:
     global active
-    async with sem:  # tối đa MAX_CONCURRENCY request chạy đồng thời
+    async with sem:  # at most MAX_CONCURRENCY requests in flight
         active += 1
-        print(f"[{time.perf_counter() - start:5.1f}s] ▶ bắt đầu #{i:02d} (đang chạy: {active})")
+        print(f"[{time.perf_counter() - start:5.1f}s] ▶ start  #{i:02d} (in flight: {active})")
         try:
             resp = await aclient.messages.create(
                 model=MODEL, max_tokens=1000, output_config={"effort": "low"},
@@ -31,20 +31,20 @@ async def ask(i: int, q: str) -> str:
             )
         finally:
             active -= 1
-        print(f"[{time.perf_counter() - start:5.1f}s] ✓ xong     #{i:02d}")
+        print(f"[{time.perf_counter() - start:5.1f}s] ✓ done   #{i:02d}")
         return get_text(resp)
 
 
 async def main() -> None:
-    header(f"10 request, tối đa {MAX_CONCURRENCY} đồng thời")
+    header(f"10 requests, at most {MAX_CONCURRENCY} at a time")
     results = await asyncio.gather(*(ask(i, q) for i, q in enumerate(QUESTIONS, 1)))
     print()
-    for i, r in enumerate(results, 1):  # gather giữ đúng thứ tự input
+    for i, r in enumerate(results, 1):  # gather preserves input order
         print(f"#{i:02d}: {r}")
-    print(f"\nTổng thời gian: {time.perf_counter() - start:.1f}s")
-    note("Số 'đang chạy' không bao giờ vượt MAX_CONCURRENCY → kiểm soát RPM/ITPM, tránh 429.")
-    note("Kết hợp: SDK tự retry 429 (max_retries) + tôn trọng header retry-after.")
-    note("Nếu không cần kết quả ngay → Batch API (bước 10) rẻ hơn 50%.")
+    print(f"\nTotal time: {time.perf_counter() - start:.1f}s")
+    note("'in flight' never exceeds MAX_CONCURRENCY -> keeps RPM/ITPM under control, avoids 429.")
+    note("Combine with: SDK auto-retry on 429 (max_retries) + honoring the retry-after header.")
+    note("If you don't need results right away -> the Batch API (step 10) is 50% cheaper.")
 
 
 asyncio.run(main())
