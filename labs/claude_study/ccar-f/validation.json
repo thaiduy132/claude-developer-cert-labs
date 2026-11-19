@@ -1,0 +1,9 @@
+{
+  "exam": "ccar-f",
+  "questions": 175,
+  "pages": 276,
+  "pdf_bytes": 565376,
+  "question_types": {
+    "single_choice": 175
+  }
+}

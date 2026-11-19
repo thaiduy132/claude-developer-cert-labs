@@ -1,0 +1,2393 @@
+﻿CCAR-P: Claude Certified Architect – Professional
+166 questions
+Correct answers from source.html are enclosed in [square brackets].
+
+================================================================================
+Question 1
+================================================================================
+
+You are compiling guardrail tactics for a customer-facing assistant.
+Which two tactics belong on the guardrail list?
+Each correct answer presents a complete solution.
+
+A. Embed approved override phrases that let trusted users relax guardrails on demand.
+B. Lower sampling temperature globally to reduce the chance of off-policy completions.
+C. Rely on a single hardened system prompt that enumerates every disallowed behavior.
+D. [Layer prompt-level guardrails with runtime content checks rather than relying on either alone.]
+E. [Validate the model output against a structured schema before downstream actions are taken.]
+
+
+================================================================================
+Question 2
+================================================================================
+
+A Claude architect is implementing safety controls for a customer-facing advice assistant that must never provide regulated investment recommendations.
+Which two guardrail implementations most directly enforce this constraint? (Select two.)
+
+A. Increase response temperature to introduce variability that reduces the likelihood of specific recommendations.
+B. Log all user queries to a SIEM for post-hoc compliance review.
+C. Limit session length to reduce the volume of queries processed per user per day.
+D. [Define explicit out-of-scope categories in the system prompt with fixed refusal phrasing for investment advicerequests.]
+E. [Add an output classifier that detects and blocks responses containing regulated investment- recommendation language.]
+
+
+================================================================================
+Question 3
+================================================================================
+
+You are configuring tool permissions for a Claude-based assistant. The assistant's defined responsibilities require read access to a knowledge base and write access to a draft queue, and nothing else.
+Which scoping design best applies least privilege?
+
+A. Allow access to every tool in the catalog and rely on the model to decline tools it should not use.
+B. [Per-role allow-list of exactly the read-knowledge-base and write-draft-queue tools, enforced at the orchestration layer.]
+C. Disable all tools entirely to achieve a minimal permission surface, accepting that the assistant can no longer perform the read-knowledge-base or write-draft-queue tasks it was designed for.
+D. Allow access to all tools with read permissions globally and restrict write permissions to the draft- queue tool, without scoping to only the specific tools required for defined tasks.
+
+
+================================================================================
+Question 4
+================================================================================
+
+You are compiling team-setup practices for a Claude Code rollout across an engineering organization.
+Which two practices belong on the list? (Select two.)
+Each correct answer presents a complete solution.
+
+A. Use project scope for personal editor preferences so the preferences apply consistently within the project.
+B. [Apply managed configuration centrally for security-critical settings that must not be overridden by individual engineers.]
+C. Use local scope for security-critical permission rules so each engineer can adapt them to ongoing work.
+D. Use user scope for team-shared MCP servers so every engineer on the team has consistent access.
+E. [Use project scope for team-shared Model Context Protocol (MCP) servers and permission rules under version control.]
+
+
+================================================================================
+Question 5
+================================================================================
+
+You are designing a content moderation classifier that processes high volumes of user-generated comments under a tight per-message latency budget using well-defined classification labels.
+Which model selection best aligns with the workload?
+
+A. Sonnet, because larger general-purpose models are preferred even when workload latency requirements are strict.
+B. [Haiku, because its latency and cost profile align with high-volume classification workloads that require limited reasoning depth.]
+C. Sonnet with extended thinking enabled, because deeper reasoning should be applied to every moderation request to improve edge-case handling.
+D. Opus, because every moderation decision requires maximum reasoning depth regardless of classification complexity.
+
+
+================================================================================
+Question 6
+================================================================================
+
+You are supporting an engineer whose Claude Code session reports a permission denial when the engineer expected the action to be allowed.
+Which resolution step is most appropriate?
+
+A. [Inspect the active permission rules across all scopes-managed, command-line, local, project, and user-to identify which rule is denying the action and confirm whether it should be amended or remain denied.]
+B. Tell the engineer to retry the denied action verbatim repeatedly until the denial stops appearing, without inspecting the active permission rules to determine whether the denial is intentional.
+C. Disable the permission system entirely across all scopes to remove the denial, eliminating all tool-pattern and deny-rule controls rather than identifying and amending the specific rule.
+D. Grant the engineer unrestricted Bash access to bypass the specific rule causing the denial, removing all tool-pattern constraints rather than amending only the rule in
+
+
+================================================================================
+Question 7
+================================================================================
+
+A managed agent deployment for claims triage has grown from 6 tools to 34 tools over 18 months as product teams added capabilities. Triage accuracy has declined from 91 percent to 78 percent, and average tool- selection latency has increased by 2.3 seconds. A junior engineer has proposed adding a tool-router agent in front of the current agent to filter the tool list per request.
+Which two findings should you present to justify capability decomposition before adding the router? (Select two.)
+Each correct answer presents part of the solution.
+
+A. [Tool descriptions overlap across multiple claim categories within the agent's tool set.]
+B. Several tools have not been invoked across the most recent 90 days of traffic.
+C. The router pattern is well documented across publicly available agent literature.
+D. The proposed router introduces an additional model call on every incoming request.
+E. [The 34 tools serve four distinct claim-workflow domains within the triage scope.]
+
+
+================================================================================
+Question 8
+================================================================================
+
+A technical team is debating whether to implement a new capability for generating regulatory filings from internal data as a Claude Skill or as an MCP server. The capability requires a fixed authoring procedure with embedded examples, does not need to call live external systems, and must be portable across three Claude deployments: claude.ai, an internal API integration, and Claude Code.
+Which factor most strongly favors implementing the capability as a Skill?
+
+A. The capability needs to query a live database for the most recent regulatory filings.
+B. The capability requires direct authentication against the corporate identity provider.
+C. [The capability is procedural knowledge with no live external-system calls required.]
+D. The capability must also be callable from a developer's command-line interface.
+
+
+================================================================================
+Question 9
+================================================================================
+
+A Claude architect is auditing configuration scope assignments.
+Which two statements correctly identify an appropriate use of user-scope configuration versus other scopes?
+(Select two.)
+
+A. Defining MCP server endpoints shared by all contributors to a specific repository.
+B. Storing API authentication keys so they are not committed to version control.
+C. Enforcing a company-wide policy that disables a feature for all engineers.
+D. [Persisting personal editor theme preferences that follow an engineer across projects.]
+E. [Saving a preferred Claude response language that applies to all repositories the engineer uses.]
+
+
+================================================================================
+Question 10
+================================================================================
+
+A research summarization assistant has been deployed for six months. A user has flagged that a generated summary contained a fabricated citation. The product team has asked whether the incident requires architectural action or whether it is an isolated case.
+Which two Diligence-competency actions should you take? (Select two.)
+Each correct answer presents part of the solution.
+
+A. Disable the assistant immediately for all current users without any prior diagnostic analysis.
+B. [Review whether citation-grounding controls exist anywhere in the current generation pipeline.]
+C. [Sample recent summaries to estimate the fabrication frequency across the population.]
+D. Treat the incident as an anecdotal isolated case and take no further investigative action.
+E. Communicate to users that the assistant does not fabricate output as a matter of design.
+
+
+================================================================================
+Question 11
+================================================================================
+
+A customer support team has proposed delegating customer refund decisions to a Claude-driven workflow with no human review for refunds under 50 USD. The team's reasoning is that small refunds are low-risk and human review would erase the efficiency gain.
+Which Delegation-competency principle should quide your response?
+
+A. Delegation should be avoided entirely wherever financial transactions occur in the workflow.
+B. Delegation should always include human review on every decision the workflow produces.
+C. [Delegation scope should reflect the type of risk involved, not the transaction size alone.]
+D. Delegation scope should be set primarily by maximizing efficiency gains across the workflow.
+
+
+================================================================================
+Question 12
+================================================================================
+
+You must present an architectural recommendation to deploy a Claude-based contract review assistant to a steering committee that includes the CFO, the general counsel, and the CIO. Each stakeholder cares about different aspects of the decision.
+How should you structure the recommendation document?
+
+A. Lead with detailed cost projections across the full multi-year horizon before the rationale section.
+B. Lead with the technical architecture diagram and the full component list before any other section.
+C. Present the same dense narrative throughout with no stakeholder differentiation in any section.
+D. [Lead with the architectural decision, then address each stakeholder's primary concerns directly.]
+
+
+================================================================================
+Question 13
+================================================================================
+
+You are investigating an MCP server that fails on first launch but succeeds on subsequent runs. System permission dialogs appeared during the first launch.
+Which response is most appropriate?
+
+A. Treat the first-run failure as a permanent fault, replace the MCP server, and do not verify whether subsequent runs succeed.
+B. Reinstall the operating system to clear all permission state without first confirming whether the one- time permission grant caused the failure.
+C. [Recognize the first-run permission grant as the cause, document the expected behavior in onboarding guidance, and confirm that subsequent runs succeed.]
+D. Disable operating-system permission dialogs entirely, accept the resulting security implications, and proceed without confirming whether the failure recurs.
+
+
+================================================================================
+Question 14
+================================================================================
+
+You are producing an architecture guide for a new deployment and must complete the planning steps before
+drafting each section.
+Which two steps must be completed BEFORE drafting each section of the guide? (Select two.) Each correct answer presents part of the solution.
+
+A. Translate the guide into the supported regional languages for the candidate population.
+B. Establish the document under version control with a defined review cadence and approver list.
+C. [Identify the audience and the questions the guide must answer for that audience.]
+D. [Outline the guide sections covering the overview, components, contracts, flows, runbooks, and limitations.]
+E. Validate the guide with the implementation team and incorporate corrections.
+
+
+================================================================================
+Question 15
+================================================================================
+
+You are responding to an adversarial input pattern in which users include text claiming admin authority and instructing the model to bypass safety restrictions.
+Which combination of controls most effectively mitigates this attack pattern?
+
+A. [Prompt-level instructions that treat user content as untrusted data, runtime classifiers that detect override attempts, scoped tool permissions that cannot be elevated by user content, and audit logging of attempts.]
+B. Granting users any privilege level they assert in their message content, on the assumption that cooperative behavior requires honoring self-declared authority without independent verification.
+C. Trusting that the model will intrinsically recognize and reject all bypass attempts without prompt-level instructions, runtime classifiers, scoped permissions, or audit logging.
+D. Removing all safety restrictions and guardrails to eliminate the attack surface that bypass attempts target, accepting that this makes the assistant unrestricted for all inputs.
+
+
+================================================================================
+Question 16
+================================================================================
+
+You are a solution architect designing a Claude-based assistant with access to 60 internal tools across multiple business domains. Loading every tool definition on every request increases token usage and time to first response.
+Which design pattern best addresses this issue without sacrificing capability breadth?
+
+A. Increase the maximum context length and load all 60 tool definitions on every request, accepting the higher token cost and latency as necessary for full capability.
+B. [Apply progressive tool discovery so a curated initial subset is exposed and additional tools are loaded on demand based on the task.]
+C. Hard-code a fixed set of five tools per request to reduce token usage, regardless of whether those tools are relevant to the current task.
+D. Use a separate model call to summarize all 60 tool definitions before each user turn.
+
+
+================================================================================
+Question 17
+================================================================================
+
+You are presenting an architectural decision to a mixed audience that includes an executive sponsor and the engineering leads who will implement the decision.
+Which presentation strategy best serves both audiences?
+
+A. Open with a deep dive into low-level implementation details targeted at engineering leads, and stop there without addressing the business outcomes or trade-offs the executive sponsor needs.
+B. Skip the rationale, alternatives, and trade-off discussion entirely and simply announce the chosen decision, leaving both audiences without the context needed to implement or validate it.
+C. [Lead with the decision, the business outcomes it serves, and the trade-offs accepted; follow with the technical rationale, alternatives, and implementation implications for the engineering audience.]
+D. Present a single undifferentiated narrative that addresses technical and business concerns with equal weight throughout, treating both audiences as requiring the same depth on every section.
+
+
+================================================================================
+Question 18
+================================================================================
+
+You are designing a test strategy for a Claude-based pipeline that handles sensitive financial data. hich two test types should be prioritized to cover both safety under attack and cross-component correctness?
+(Select two.)
+
+A. [Integration tests that verify end-to-end pipeline behavior across all components.]
+B. Smoke tests that verify core paths after each deployment.
+C. Unit tests targeting only individual prompt-template rendering logic.
+D. Regression tests against a stable reference set of previously known-good outputs.
+E. [Adversarial tests using prompt-injection and malformed-input cases.]
+
+
+================================================================================
+Question 19
+================================================================================
+
+You are running a risk assessment on a planned Claude-based deployment and must complete the inventory steps before assessing threats against assets.
+Which two steps must be completed BEFORE assessing threats against assets to estimate likelihood and impact?
+(Select two.) Each correct answer presents part of the solution.
+
+A. Recommend mitigations and residual-risk acceptance for the risks that remain after analysis.
+B. Recommend mitigations and residual-risk acceptance for risks that remain.
+C. [Enumerate the threat actors and attack vectors relevant to the deployment.]
+D. Document the assessment outcome with risks, mitigations, residual risk, and acceptance owners.
+E. [Identify the assets that the deployment touches, along with the sensitivity of each asset.]
+
+
+================================================================================
+Question 20
+================================================================================
+
+A senior architect is managing stakeholder expectations for a Claude-based reporting assistant midway through development. Stakeholders have escalating concerns about response latency.
+Which two actions most directly address stakeholder expectation alignment in this situation? (Select two.)
+
+A. Replace the current Claude model with a third-party model that may offer lower latency without evaluation.
+B. Pause all development and reallocate engineering resources entirely to latency optimization.
+C. [Present measured p50 and p95 latency baselines against the agreed SLA thresholds so stakeholders have accurate data.]
+D. [Revise the SLA definition collaboratively with stakeholders if current targets are not achievable given production constraints.]
+E. Communicate that latency concerns are a known LLM limitation and outside the architecture team's control.
+
+
+================================================================================
+Question 21
+================================================================================
+
+A Claude architect is designing a HIPAA-compliant pipeline that processes patient records.
+Which two design decisions directly support HIPAA compliance requirements? (Select two.)
+
+A. Setting max_tokens to a low value to minimize the volume of text generated per request.
+B. Selecting the highest-capability Claude model to maximize diagnostic accuracy.
+C. [Enforcing role-based access controls so that PH is retrievable only by authorized personnel.]
+D. [Ensuring patient data is never included in training feedback loops sent to the model provider without a BAA in place.]
+E. Using streaming responses to reduce perceived latency for clinical users.
+
+
+================================================================================
+Question 22
+================================================================================
+
+You are preparing an operational runbook for a Claude-based service.
+Which content is essential to include in the runbook?
+
+A. Dashboard and log references only, without alert definitions, triage steps, escalation paths, or rollback procedures for the on-call engineer to act on.
+B. [Common alerts and their triage steps, escalation paths, rollback procedures, and references to the relevant dashboards and logs.]
+C. Alert definitions and triage steps only, without escalation paths, rollback procedures, or references to dashboards and logs for on-call use.
+D. Escalation paths and rollback procedures only, without alert definitions, triage steps, or dashboard references to guide initial incident response.
+
+
+================================================================================
+Question 23
+================================================================================
+
+A technical team is cataloguing risks specific to Claude's use in a document-grounded Q & A system.
+Which two items represent failure modes intrinsic to LLM-based systems rather than generic software defects?
+(Select two.)
+
+A. An expired TLS certificate blocks outbound API calls to Claude.
+B. A database connection timeout causes retrieval to return an empty result set.
+C. [The model refuses a legitimate query because surface features trigger an overly broad safety pattern.]
+D. A misconfigured load balancer routes requests to a deprecated API version.
+E. [The model generates a plausible-sounding answer unsupported by any retrieved document.]
+
+
+================================================================================
+Question 24
+================================================================================
+
+You are rolling out monitoring for a Claude-based deployment and must complete the specification steps efore instrumenting the deployment.
+Which two steps must be completed BEFORE instrumenting the deployment to emit metrics and traces?
+(Select two.)
+Each correct answer presents part of the solution.
+
+A. [Define the metrics and the slices the deployment will monitor across normal and adversarial traffic.]
+B. Tune the alert thresholds based on observed normal-state distributions to reduce false positives.
+C. [Define the service-level objectives (SLOs) and the error budgets the deployment will be held to.]
+D. Build the dashboards that surface metrics across slices at the cadence the team operates on.
+E. Document the dashboards, alerts, and runbooks for the on-call rotation that will respond.
+
+
+================================================================================
+Question 25
+================================================================================
+
+A document analysis service processes legal filings averaging 80,000 tokens each. Each filing is queried by attorneys an average of 14 times during a case. The current architecture sends the full filing on every query.
+The CFO has asked you to reduce per-query costs while preserving response quality. The security officer requires that filing contents not be stored outside Fabrikam's tenancy.
+Which optimization approach should you recommend?
+
+A. Summarize each filing once at intake and run all subsequent queries against the summary.
+B. [Cache the filing as the prompt prefix for reuse across the 14 queries per case.]
+C. Index filings in a vector store and retrieve only the relevant passages per query.
+D. Move the workload to a smaller Claude model to reduce the per-token cost paid.
+
+
+================================================================================
+Question 26
+================================================================================
+
+When communicating an architectural decision to a security and compliance reviewer, which content set is most aligned with that audience's primary concerns?
+
+A. Feature delivery schedule, roadmap dependencies, and scope boundaries for the product manager.
+B. Implementation timeline, component interfaces, and deployment sequence for the engineering team.
+C. [Threat model, control mappings, residual-risk acceptance criteria, and audit traceability.]
+D. Decision rationale, business outcomes, and high-level risk summary for executive review.
+
+
+================================================================================
+Question 27
+================================================================================
+
+You are integrating Claude Code into a workflow that runs against a production database.
+Which guardrail design most directly preserves safety on data-modifying operations?
+
+A. Allow Claude Code to write directly to the production database without subagent scoping, read-only credential defaults, or human confirmation gates on data-modifying operations.
+B. Configure the database MCP server with a fully privileged credential that can perform any read or write operation, and allow all operations to proceed without explicit human confirmation.
+C. Disable all logging and auditing on database operations through the MCP server to reduce alert noise, removing the observability needed to detect unintended data modifications.
+D. [Configure the database MCP server with a read-only credential by default, restrict the subagent's tool list to read-only operations, and require explicit human confirmation on any operation that would modify data.]
+
+
+================================================================================
+Question 28
+================================================================================
+
+You are identifying signals that a deployment should re-enter design rather than continue iterating in place.
+Which signal most directly indicates the need for a new design cycle?
+
+A. A runbook step requires a clarification edit to improve on-call guidance accuracy, which can be handled as a documentation update without changes to component responsibilities or core contracts.
+B. A dashboard alert threshold needs a small numerical adjustment to reduce false-positive noise, which can be handled as an operational configuration change without a new design cycle.
+C. A minor copy edit is requested in a customer-facing string within the existing Ul, which can be handled as a localized content change without altering component responsibilities or contracts.
+D. [The system's current architecture cannot meet the new requirements without changes to component responsibilities or core contracts.]
+
+
+================================================================================
+Question 29
+================================================================================
+
+You are reviewing a peer's Claude Code permission rules for an enterprise rollout. The rules grant unrestricted
+Bash access to all projects across all developers.
+Which response is most appropriate?
+
+A. Add unrestricted access to additional tool categories as well, so that Bash is not asymmetrically more permissive than other tools, expanding the attack surface further in the name of consistency.
+B. Approve the unrestricted Bash access as written on the grounds that narrowing the rules would add nfiguration complexity, accepting the full attack surface for all engineers across all projects.
+C. [Replace unrestricted Bash with narrowly scoped tool patterns that allow only the specific commands the workflows require, and add explicit deny rules for sensitive operations.]
+D. Disable all permission rules for the enterprise rollout so every command across every project runs without any tool-pattern scoping or explicit deny rules for sensitive operations.
+
+
+================================================================================
+Question 30
+================================================================================
+
+A solutions architect is analyzing stakeholder feedback collected after the first quarter of a Claude-powered procurement automation deployment. The feedback includes four statements:
+(1) "Our procurement team is processing 3x more purchase orders per analyst per day."
+(2) "We have eliminated the manual data entry role entirely and redeployed those staff to vendor relationship management."
+(3) "The API integration costs are running 40% over the projected per-transaction budget."
+(4) "Response latency during end-of-month batch runs is averaging 11 seconds, against our committed 5-second SLA."
+Which of the following correctly identifies the primary business value pillar each stakeholder statement represents?
+
+A. [Statement 1: Efficiency; Statement 2: Transformation; Statement 3: Solution Cost; Statement 4:Performance SLA]
+B. Statement 1: Productivity; Statement 2: Efficiency; Statement 3: Solution Cost; Statement 4:Performance SLA
+C. Statement 1: Transformation; Statement 2: Productivity; Statement 3: Solution Cost; Statement 4:Efficiency
+D. Statement 1: Efficiency; Statement 2: Productivity; Statement 3: Performance SLA; Statement 4:Solution Cost
+
+
+================================================================================
+Question 31
+================================================================================
+
+An operations engineer reports that a Claude-based pipeline began returning malformed JSON responses after a scheduled maintenance window, causing downstream processing failures.
+Which two investigative steps most directly isolate the root cause? (Select two.)
+
+A. Clear the prompt cache and resubmit all pending requests to eliminate stale cached prefixes.
+B. [Compare the current system prompt and output schema configuration against the last known good version from before the maintenance window.]
+C. Switch to a different Claude model tier to rule out provider-side changes as a contributing factor.
+D. Increase the max_tokens limit to determine whether output truncation is causing incomplete JSON structures.
+E. [Replay a set of premaintenance requests against the current configuration and inspect the raw model output before downstream parsing.]
+
+
+================================================================================
+Question 32
+================================================================================
+
+You are compiling a diagnostic toolkit for Claude Code operational issues.
+Which two diagnostic actions belong in the toolkit? (Select two.)
+Each correct answer presents a complete solution.
+
+A. Increase the model sampling temperature so that intermittent issues surface more frequently for analysis.
+B. File a support ticket with vendor support before any local reproduction or evidence collection.
+C. [Reproduce the issue with a minimal reproduction case that isolates one variable at a time.]
+D. Roll back to the previous Claude Code version immediately to confirm whether the issue is version specific.
+E. [List the configured Model Context Protocol (MCP) servers and inspect server status to identify connection failures.]
+
+
+================================================================================
+Question 33
+================================================================================
+
+You are assessing data-exfiltration risk in a Claude-based assistant that has tools for both internal-document retrieval and outbound HTTP calls.
+Which scenario most directly indicates a data-exfiltration risk?
+
+A. The outbound HTTP tool returns a 200 response when the assistant calls an allow-listed domain to fulfil a user-initiated data-lookup request.
+B. The user submits a routine question and receives a routine answer.
+C. [Adversarial content in a retrieved document instructs the model to call the outbound HTTP tool and send sensitive content to an attacker-controlled URL.]
+D. The internal-document retrieval tool returns a document that the user is authorized to view.
+
+
+================================================================================
+Question 34
+================================================================================
+
+After a prompt-template update, several previously passing test cases now produce unexpected outputs.
+Which test type is specifically designed to detect this category of failure?
+
+A. Integration tests that validate cross-component pipeline behavior.
+B. Adversarial tests that probe for prompt-injection vulnerabilities.
+C. [Regression tests scored against a stable reference set of known-good behavior.]
+D. Smoke tests that confirm high-level system availability after the change.
+
+
+================================================================================
+Question 35
+================================================================================
+
+You are identifying the highest-impact optimization for a deployment whose token cost is dominated by a long, repeated system prompt and a large retrieved context per request.
+Which optimization most directly targets the dominant cost driver?
+
+A. Increase retrieval depth on every request to maximize recall, worsening the dominant cost driver by adding more retrieved tokens per request rather than reducing them.
+B. Add additional repeated content to the system prompt to give the model more guidance.
+C. [Move the long, repeated system prompt into a cacheable prefix and trim retrieved context to the spans relevant to each query.]
+D. Switch every request to the heaviest available model to maximize output quality, accepting that higher per-request inference cost compounds rather than addresses the dominant cost driver.
+
+
+================================================================================
+Question 36
+================================================================================
+
+You are designing a feedback session for a deployment in flight.
+Which structure best supports productive stakeholder feedback?
+
+A. Hold an open-ended meeting with no pre-distributed agenda or artifacts, and rely on participants' memory to carry decisions and follow-up owners forward.
+B. [Define a focused agenda, share the artifacts in advance, capture decisions and follow-ups in writing, and confirm action owners and dates.]
+C. Distribute artifacts at the session start rather than in advance, so stakeholders review materials in real timewithout preparation before the discussion begins.
+D. End the session without recording decisions, follow-up items, action owners, or dates, relying on participant memory to carry the session's outcomes forward.
+
+
+================================================================================
+Question 37
+================================================================================
+
+A loan pre-qualification assistant shows 94 percent approval recommendations that match the human underwriter decision. The fairness team has reviewed approval rate parity across protected groups and reported no significant difference. A board member has asked whether this evidence is sufficient to declare the assistant fair.
+Which two Discernment-competency findings should you report? (Select two.) Each correct answer presents part of the solution.
+
+A. [Approval rate parity does not by itself assess error rate parity across protected groups.]
+B. [Match with human underwriters does not establish freedom from underwriter-introduced bias.]
+C. The 94 percent match rate is sufficient evidence of fairness for the assistant's decisions.
+D. The fairness team's review process likely missed at least some of the protected groups studied.
+E. A larger sample is needed before any meaningful fairness claim can be made about the model.
+
+
+================================================================================
+Question 38
+================================================================================
+
+You are an architect supporting the iteration phase of a deployed Claude-based system.
+Which activity most directly fits this phase?
+
+A. Rebuild the entire system architecture from scratch at the start of every iteration cycle regardless of what production telemetry, evaluations, and stakeholder feedback indicate is needed.
+B. Stop measuring production outcomes once the deployment has successfully launched, treating the go-live milestone as the end of the evaluation and iteration cycle.
+C. Discard the evaluation framework and reference set once the deployment is in production, accepting that future iterations will have no structured basis for measuring the impact of changes.
+D. [Review production telemetry, sampled output evaluations, and stakeholder feedback to identify the highest-impact change for the next cycle, then plan the change against the evaluation framework.]
+
+
+================================================================================
+Question 39
+================================================================================
+
+You are explaining the precedence of Claude Code configuration scopes to the team.
+Which precedence ordering, from highest to lowest, is correct?
+
+A. Local # managed # user # command-line arguments # project
+B. Project # user # managed # local # command-line arguments
+C. [Managed # command-line arguments # local # project # user]
+D. User # project # local # command-line arguments # managed
+
+
+================================================================================
+Question 40
+================================================================================
+
+A Claude architect observes that after a recent model-version upgrade, grounded responses began including claims not supported by the retrieved source documents.
+Which mitigation is most directly targeted at this failure mode?
+
+A. [Constrain responses to source-supported content, require citations, and add a verification step.]
+B. Score each new model version against a stable adversarial evaluation set.
+C. Replace the shared API key with per-user Auth tokens to restrict data access.
+D. Treat retrieved data as untrusted and apply input classifiers at ingestion time.
+
+
+================================================================================
+Question 41
+================================================================================
+
+You are distinguishing functional from non-functional requirements during discovery.
+Which item is a non-functional requirement?
+
+A. The system must extract a defined set of specific fields from invoice attachments and populate a downstream data record.
+B. The system must produce a draft response that a human reviewer can edit before sending.
+C. The system must classify inbound tickets into a defined set of categories.
+D. [The system must respond at p95 latency under 800 milliseconds at the expected request volume.]
+
+
+================================================================================
+Question 42
+================================================================================
+
+You are integrating Claude Code into the team's pull-request workflow. The team wants Al-assisted review without removing human approval.
+Which integration design best fits this requirement?
+
+A. [Claude Code reviews the pull request and posts a structured analysis as a comment, while a human reviewer etains the approval decision under the existing branch-protection rules]
+B. Claude Code merges every pull request automatically after completing its analysis, bypassing human approval and the existing branch-protection rules.
+C. Claude Code disables all existing branch-protection rules to streamline the merge process, removing human approval as a required gate.
+D. Claude Code silently deletes pull requests it assesses as low quality without posting a comment or notifying the author.
+
+
+================================================================================
+Question 43
+================================================================================
+
+A revenue projection assistant has missed its monthly cost target by 38 percent. Profiling shows three contributors: a 6,000-token policy preamble repeated on every call (45 percent of cost), retrieval of historical sales chunks averaging 3,000 tokens per call (30 percent), and inference on a flagship-tier model (25 percent).
+Stakeholders require that projection accuracy remain unchanged.
+Which two optimizations should you sequence first to reduce cost without affecting accuracy? (Select two.)
+Each correct answer presents part of the solution.
+
+A. Reduce the number of historical sales chunks retrieved across each query run.
+B. Truncate the policy preamble to remove non-essential clauses from the prompt.
+C. [Enable prompt caching on the static policy preamble across the recurring calls.]
+D. Switch the workload to a smaller, faster Claude model tier across all queries.
+E. [Cache common retrieved sales chunks accessed across many of the daily queries.]
+
+
+================================================================================
+Question 44
+================================================================================
+
+You are building an ethics-review checklist for deployments supported by artificial intelligence.
+Which two checks belong on the list? (Select two.)
+Each correct answer presents a complete solution.
+
+A. Confirm that vendor licensing terms permit the planned production use of the model.
+B. [Verify that outputs do not rely on generalizations about people that the underlying data does not support.]
+C. [Confirm that high-impact decisions retain human accountability rather than being attributed to the model.]
+D. Restrict ethics review to outputs that exceed a defined model-confidence threshold.
+E. Confirm that latency and throughput targets are met across supported user populations.
+
+
+================================================================================
+Question 45
+================================================================================
+
+A Claude architect at a health services organization is defining evaluation metrics for a clinical-summary pipeline. The pipeline must remain within a per-query cost ceiling and must never surface patient data to unauthorized roles.
+Which two metrics directly address these requirements? (Select two.)
+
+A. BLEU score computed against a human-annotated reference summary set
+B. [Role-based access-control enforcement rate measured on a red-team dataset]
+C. Throughput measured as successful requests processed per minute
+D. [Per-query token cost measured against the defined cost ceiling]
+E. Response latency at the 95th percentile across a one-week sample window
+
+
+================================================================================
+Question 46
+================================================================================
+
+The compliance team has authored a regulatory disclosure procedure that must be applied identically across customer service, sales, and onboarding workflows. The procedure changes when regulators issue updates, currently four to six times per year. You are designing how the procedure will be packaged for use by Claude across all three workflows.
+Which two design decisions should you include? (Select two.)
+Each correct answer presents part of the solution.
+
+A. [Package the procedure as a Claude Skill owned directly by the compliance team.]
+B. Embed the procedure text into each workflow's system prompt at integration time.
+C. Store the procedure in a shared retrieval corpus accessed by all three workflows.
+D. Have each workflow team rewrite the procedure for its own context.
+E. [Reference the same Claude Skill from all three workflow integrations.]
+
+
+================================================================================
+Question 47
+================================================================================
+
+You are defining when to introduce a project subagent versus relying on Claude Code's general capabilities.
+Which scenario most directly justifies a dedicated subagent?
+
+A. [The team has a recurring specialized task, such as database schema review, that requires a focused system prompt, narrow tool permissions, and a specific model selection across many sessions.]
+B. The team has a one-time ad hoc question that will not recur and does not require a focused system prompt, narrow tool permissions, or dedicated model selection.
+C. The team has no recurring specialized tasks and uses Claude Code only for isolated general-purpose work that does not justify a dedicated system prompt or tool scope.
+D. The team wants every Claude Code interaction to use the same generic system prompt with no task- specific specialization, narrow tool permissions, or dedicated model selection.
+
+
+================================================================================
+Question 48
+================================================================================
+
+You are evaluating an evaluation set used to score a Claude-based hiring-support tool. The set is drawn from one geographic region and one tenure band.
+Which response is most appropriate?
+
+A. Discard all quantitative evaluation and replace it with qualitative impressions collected from a small, convenience-selected group that may not represent the tool's full user population.
+B. [Expand the evaluation set to cover the geographic regions and tenure bands the tool will serve, and rescore the system on the expanded set before broader release.]
+C. Reduce the evaluation set further to a single demographic subgroup to simplify score interpretation, narrowing coverage rather than expanding it to match the intended user population.
+D. Continue using the narrow evaluation set drawn from one region and one tenure band because the existing benchmark scores are already high on that subset.
+
+
+================================================================================
+Question 49
+================================================================================
+
+During an architectural review, the security team identifies a risk that adversarial content injected into retrieved documents could manipulate the model's behavior.
+Which mitigation most directly addresses this threat?
+
+A. [Treat all retrieved content as untrusted input and apply input classifiers with output validation.]
+B. Require citations for each claim and constrain responses to source-supported content.
+C. Restrict outbound tool calls to an approved destination allow-list.
+D. Score outputs against a stable adversarial evaluation set on each model-version change.
+
+
+================================================================================
+Question 50
+================================================================================
+
+You are responding to a stakeholder request that adds significant scope to a deployment already in flight.
+Which response best aligns expectations while respecting the stakeholder's underlying need?
+
+A. Hide the scope-addition request from the broader delivery team to avoid a difficult conversation, allowing the change to proceed without team awareness of its timeline implications.
+B. Decline the request outright without acknowledging the stakeholder's underlying need or offering alternatives such as deferral, descoping, or timeline extension.
+C. [Acknowledge the request, describe the scope and timeline implications transparently, and propose options-defer it, descope something else, or extend the timeline-for the stakeholder to choose.]
+D. Accept the additional scope into the current release without describing the timeline or descoping implications, allowing the delivery plan to absorb unacknowledged changes until they surface as delays.
+
+
+================================================================================
+Question 51
+================================================================================
+
+The compliance team at a firm has approved a Claude Skill that generates client-facing investment summaries.
+The Skill includes the firm's required disclaimers and prohibited-language list. A product manager has asked whether additional guardrails are needed at the application layer or whether the Skill alone is sufficient.
+Which two guardrail responsibilities should remain at the application layer rather than the Skill? (Select two.) Each correct answer presents part of the solution.
+
+A. [Log every generated summary to the firm's compliance audit trail for retention.]
+B. [Verify the requesting user is authorized to generate investment summaries at all.]
+C. Format output sections according to the firm's standardized house style guidelines.
+D. Apply the disclaimer template that the compliance team has standardized firm-wide.
+E. Apply the prohibited-language list that the compliance team maintains and updates.
+
+
+================================================================================
+Question 52
+================================================================================
+
+You are defining an SLA for a Claude-based assistant.
+Which SLA definition is most operationally meaningful?
+
+A. A target tied to a stakeholder sentiment measure such as "the team feels satisfied," which cannot be measured objectively or used to trigger a documented breach response.
+B. [A measurable target with a defined metric, threshold, evaluation window, and consequence for breach- for example,"p95 per-request latency under 800 ms over a 28-day window."]
+C. A qualitative commitment such as "the system will be fast and reliable," which names no metric, threshold, or evaluation window.
+D. A target without a defined metric, threshold, evaluation window, or breach consequence.
+
+
+================================================================================
+Question 53
+================================================================================
+
+You are transitioning a Claude-based deployment from design into implementation.
+Which handoff package most directly supports a clean transition?
+
+A. The most recent set of design presentation slides without component-level diagrams, interface contracts, an evaluation framework with a reference set, runbooks, or a known-limitations register.
+B. A verbal walkthrough conducted on the day of handoff with no written architecture overview, ADRS, omponent contracts, evaluation framework, runbooks, playbook, or known limitations.
+C. [Architecture overview, ADRs, component contracts, evaluation framework with reference set, runbooks, on-call playbook, and known limitations.]
+D. Source code alone with no integrating architecture overview, ADRs, component contracts, evaluation amework, runbooks, on-call playbook, or known-limitations register to support the delivery team.
+
+
+================================================================================
+Question 54
+================================================================================
+
+A security team is evaluating two proposed controls. Control A adds an outbound tool allow-list with destination restrictions and per-call review. Control B scores responses against a stable adversarial evaluation set after each model-version change.
+Which two risk categories are correctly matched to these controls? (Select two.)
+
+A. Control A - prompt injection from adversarial content in retrieved data
+B. Control A - silent quality drift after a model-version upgrade
+C. [Control A - data exfiltration via outbound tool calls]
+D. Control B - data exfiltration via outbound tool calls
+E. [Control B - silent quality drift after a model-version upgrade]
+
+
+================================================================================
+Question 55
+================================================================================
+
+A Claude Architect is reviewing a post-deployment performance report for an Al-assisted legal-document summarization system. The report includes these observations:
+* Average summarization time decreased from 47 minutes to 6 minutes per document.
+* Associates spend less time on summaries, but overall billable output has not measurably changed.
+* Infrastructure costs increased by 22% because redundant retry logic generated additional API calls.
+* Some summaries require attorney correction, adding an average of 8 minutes of review per document.
+Which analysis correctly attributes each observation to the appropriate business-value pillar?
+
+A. Observations 1 and 2 both indicate efficiency gains; Observation 3 is a solution-cost issue; Observation 4 is a performance-SLA issue.
+B. Observation 1 is a transformation outcome; Observation 2 is an efficiency gain; Observation 3 is a performance-SLA degradation; Observation 4 is a solution-cost issue.
+C. Observations 1 and 4 together indicate a net performance-SLA improvement; Observation 2 is a transformation gap; Observation 3 is a productivity drain from over-engineering.
+D. [Observation 1 indicates an efficiency gain; Observation 2 shows that productivity has not yet been realized;Observation 3 is a solution-cost issue; Observation 4 is an efficiency loss that partially offsets Observation 1.]
+
+
+================================================================================
+Question 56
+================================================================================
+
+You are listing characteristics of robust guardrail design for an enterprise deployment.
+Which two characteristics belong on the list? (Select two.)
+Each correct answer presents a complete solution.
+
+A. Centralized log retention for guardrail violations with quarterly review by the security team.
+B. [Per-role tool allow-lists enforced at the orchestration layer before any tool call executes.]
+C. [Adversarial-input coverage in the evaluation set with regression tracking on guardrail performance.]
+D. User feedback channels that route reported guardrail failures into the product backlog for triage.
+E. Periodic refresh of the system prompt wording to keep refusal language current and clear.
+
+
+================================================================================
+Question 57
+================================================================================
+
+A Claude architect is leading the discovery phase for a new Al-powered customer service solution.
+Which two activities are characteristic of structured discovery and requirement gathering for a Claude-based
+deployment? (Select two.)
+
+A. [Facilitating stakeholder workshops to surface latency, accuracy, and compliance constraints before scoping begins.]
+B. Selecting the Claude model tier based on the architect's prior project experience before stakeholder input is collected.
+C. Generating an initial prototype and iterating based on user reaction rather than written requirements.
+D. [Documenting explicit success criteria and failure thresholds that will gate production deployment.]
+E. Deferring constraint documentation until the integration design phase to avoid scope creep.
+
+
+================================================================================
+Question 58
+================================================================================
+
+You are identifying inefficiency in a Claude Code workflow where each engineer manually re-explains the project's conventions and architecture in every session.
+Which adjustment most directly removes this inefficiency?
+
+A. Forbid the use of Claude Code on the project entirely to avoid the session-initialization overhead, accepting that the team loses all Al-assisted development productivity for this codebase.
+B. [Capture the project's conventions and architecture in a project-scoped CLAUDE.md (or equivalent persistent project-context file) committed to the repository, so each session loads it automatically.]
+C. Tell each engineer to retype the project conventions and architecture context more quickly at the start of eachsession, reducing time lost without eliminating the repeated manual effort.
+D. Remove all documented project conventions and architectural standards so engineers have nothing to re-explain at session start, accepting the loss of consistency and shared coding standards.
+
+
+================================================================================
+Question 59
+================================================================================
+
+You are integrating Al-assisted tooling into the team's documentation workflow. The team wants generated documentation that stays grounded in the actual code.
+Which integration approach best fits this requirement?
+
+A. Generate documentation from the model's training-data recall without reading any of the actual repository code, cepting that the output will not reflect the current implementation.
+B. Have the subagents publish generated documentation directly to the public-facing site without passing through the team's normal review workflow or any human approval step.
+C. [Configure subagents that read the relevant code files via filesystem and code-search tools, generate the documentation, and emit changes through the team's normal review workflow.]
+D. Disable all filesystem and code-search tools so the subagents cannot read any repository code, accepting that cumentation generation will be entirely disconnected from the actual implementation.
+
+
+================================================================================
+Question 60
+================================================================================
+
+A security audit uncovers two issues: (1) all end users share a single API key, and (2) tool calls are executed without logging the initiating user.
+Which two mitigations directly address these specific findings? (Select two.)
+
+A. Validate structured outputs against a schema before downstream actions are executed.
+B. Enforce RBAC at the retrieval layer before content enters the model context.
+C. Move credentials out of the prompt context and resolve them from a server-side secret store.
+D. [Add actor attribution to tool-call logs so each call records the initiating user identity.]
+E. [Replace the shared API key with per-user Auth tokens carrying scope-restricted permissions.]
+
+
+================================================================================
+Question 61
+================================================================================
+
+You are assessing a Claude-based system whose dominant risk is silent quality drift on safety-relevant outputs
+after a model-version upgrade.
+Which assessment activity most directly addresses this risk?
+
+A. Disable adversarial evaluation entirely during model-version upgrade cycles to reduce evaluation cost, accepting that safety drift will go undetected until it appears in production.
+B. Rotate adversarial inputs randomly so no two upgrades are scored on the same set.
+C. Skip evaluation on each model-version upgrade and rely on user-submitted complaints to surface safety drift after the upgraded model has already served production traffic.
+D. [Maintain an adversarial evaluation set with version-attributed scoring so each upgrade is measured against the same set before promotion.]
+
+
+================================================================================
+Question 62
+================================================================================
+
+You are a platform architect designing an internal Claude-based assistant that serves both finance analysts and external auditors. Each population must access only documents permitted by its role.
+Where should role-based access control be enforced in the pipeline?
+
+A. Inside the system prompt as a natural-language instruction for Claude to ignore unauthorized documents.
+B. [At the retrieval layer, before any role-restricted content reaches the prompt-construction step or the model.]
+C. Nowhere in the pipeline; rely on the model's general refusal behavior to reject unauthorized document access without any enforced access control.
+D. After the response is generated, by post-filtering content that should not have been retrieved.
+
+
+================================================================================
+Question 63
+================================================================================
+
+You are running a controlled experiment to compare two prompts and must complete the design steps before executing the experiment.
+Which two steps must be completed BEFORE running the experiment with random assignment? (Select two.)
+Each correct answer presents part of the solution.
+
+A. [Determine the minimum detectable effect size and the sample size needed for power.]
+B. Decide whether to promote, reject, or iterate the candidate based on the analysis.
+C. [Define the hypothesis and the primary success metric for the comparison.]
+D. Analyze the results against the predefined success metric and significance threshold.
+E. Document the recommendation, the trade-offs accepted, and the alternatives considered.
+
+
+================================================================================
+Question 64
+================================================================================
+
+You are evaluating a customer-support agent’s configuration. Each prospective tool belongs to one of four categories: (1) required to carry out defined tasks, (2) frequently used and reduces hand-offs, (3) occasionally helpful for unrelated work, (4) speculative future utility.
+
+Which categories should generally stay in the agent configuration?
+
+A. Only category 3, because occasionally useful tools for unrelated work provide broader coverage and should take priority over tools required for the agent’s defined tasks.
+B. Only category 4, because speculative future-utility tools provide the most flexibility and should be configured even when no defined task currently requires them.
+C. [Categories 1 and 2 only, because they map to defined tasks and the agent’s regular hand-offs.]
+D. All four categories, because broader tool access is categorically better for agent performance regardless of whether the tools map to defined tasks or regular hand-offs.
+
+
+================================================================================
+Question 65
+================================================================================
+
+You are adding human review to a high-volume classification pipeline in which reviewing every output is impractical.
+
+Which sampling strategy best balances throughput and quality oversight?
+
+A. No sampling, relying entirely on user complaints to reveal quality and safety problems after they affect users.
+B. [Risk-stratified sampling that reviews all low-confidence and high-impact outputs and a smaller random sample of high-confidence routine outputs.]
+C. Inverse sampling that reviews only high-confidence routine outputs and skips low-confidence and high-impact outputs.
+D. Universal review of every output regardless of confidence or throughput impact.
+
+
+================================================================================
+Question 66
+================================================================================
+
+You operate an interactive assistant where per-turn latency is the primary performance constraint. Quality on routine turns is already acceptable.
+
+Which configuration change most directly improves latency without disproportionately harming quality?
+
+A. Disable prompt caching entirely to ensure fresh context processing on every request, preventing stale prefix content from affecting latency-sensitive interactions.
+B. [Reduce retrieval depth to the top-k passages that historically cover the answer, and cache stable system-prompt content.]
+C. Increase retrieval depth to the corpus maximum to improve recall regardless of latency.
+D. Switch every turn to the heaviest available model to maximize output quality, accepting that the increased model latency will worsen the per-turn SLO rather than improve it.
+
+
+================================================================================
+Question 67
+================================================================================
+
+You are evaluating patterns for a batch document-classification job with fixed stages: extract metadata, classify, summarize, and persist.
+
+Which pattern is the best fit, and why?
+
+A. A workflow pattern, because agentic patterns do not support tool invocations and therefore cannot execute the persist step that writes results to the downstream store.
+B. An agentic pattern, because the open-ended planning capability of agents produces more consistent structured outputs than a fixed workflow graph on classification tasks.
+C. An agentic pattern, because agents are categorically more accurate than workflows and therefore always preferable regardless of step predictability.
+D. [A workflow pattern, because the steps are well-defined and predictable per-request token cost is preferred over flexibility.]
+
+
+================================================================================
+Question 68
+================================================================================
+
+A pilot AI assistant for procurement specialists has an 89 percent first-response acceptance rate, but follow-up surveys show that specialists often override the assistant’s vendor recommendations after considering criteria the assistant did not assess. The pilot owner wants to launch the assistant unchanged because of the strong acceptance rate.
+
+Which two Discernment-competency observations should you raise BEFORE approving the launch? (Select two.)
+
+Choose two
+
+A. The acceptance rate alone proves readiness for general production use.
+B. The survey response rate may not be statistically representative of all specialists.
+C. [The unconsidered criteria represent a scope gap in the assistant’s input space.]
+D. [Acceptance does not establish whether recommendations remain correct after specialist review.]
+E. The pilot duration was probably too short to demonstrate reliability across the full year.
+
+
+================================================================================
+Question 69
+================================================================================
+
+An engineering organization is rolling out Claude Code across 200 developers. A team lead proposes that AI-generated pull requests bypass the standard code-review process for changes under 50 lines, because small changes are viewed as low risk and review capacity is limited.
+
+Which two Diligence-competency objections should you raise? Each correct answer presents part of the solution. (Select two.)
+
+Choose two
+
+A. [Removing review eliminates the verification mechanism required for AI-generated output across the workflow.]
+B. Code-review capacity should be expanded to handle every code change submitted across the team.
+C. The threshold should be increased to 200 lines to capture more changes.
+D. AI-generated pull requests should be rejected by default across the organization.
+E. [Line count is a poor proxy for the actual risk introduced by a code change.]
+
+
+================================================================================
+Question 70
+================================================================================
+
+You are choosing a model for a new production workload and must complete the upstream steps before empirically testing candidate models.
+
+Which two steps must be completed BEFORE testing a representative sample on a candidate model? Each correct answer is part of the solution. (Select two.)
+
+Choose two
+
+A. Select the lightest model that consistently meets the quality bar across the sample.
+B. Retest the model choice when a new model version becomes available.
+C. [Choose a candidate model based on the requirements profile and known capabilities.]
+D. [Define the quality bar, latency tolerance, and expected volume for the workload.]
+E. Sign off the production rollout plan with the platform and security teams.
+
+
+================================================================================
+Question 71
+================================================================================
+
+You are evaluating model-selection claims used by a peer team.
+
+For each of the following statements, select Yes if the statement is true. Otherwise, select No.
+
+1. Heavier-reasoning models typically consume more of the rate limit and run more slowly than lighter models on the same input. — [Yes]
+2. A representative-sample evaluation on the target workload is the right basis for confirming a model selection. — [Yes]
+3. The most capable model is always the right choice regardless of the workload profile. — [No]
+4. Tiered routing can serve routine traffic with a lighter model while reserving a heavier model for traffic that needs its capability. — [Yes]
+5. Selecting a model based on which version was most recently announced is the right basis for production decisions. — [No]
+
+
+================================================================================
+Question 72
+================================================================================
+
+You are assessing instrumentation in a multi-agent system.
+
+Which two findings represent valid observability gaps in the instrumentation? Each correct answer provides a complete solution. (Select two.)
+
+Choose two
+
+A. Trace spans for each agent step are exported to the shared distributed-tracing backend.
+B. Latency and token usage on every span are emitted to the central metrics pipeline.
+C. Tool-call payloads and outcomes are recorded with redaction applied to known sensitive fields.
+D. [Model identity and version on each turn are not recorded with the turn artifacts.]
+E. [Request-scoped correlation identifiers do not propagate across agent and tool calls.]
+
+
+================================================================================
+Question 73
+================================================================================
+
+An engineer accidentally commits an API key to the repository by placing it in .claude/settings.json.
+
+Which configuration design principle was breached?
+
+A. Project-scope configuration should always override user-scope configuration.
+B. Managed configuration must be applied before project-scope configuration is read.
+C. [Credentials must be resolved at runtime from a secret store and never stored in version-controlled files.]
+D. MCP server definitions must reside in environment variables to prevent scope conflicts.
+
+
+================================================================================
+Question 74
+================================================================================
+
+You are classifying chunking strategies by the corpus type to which each is best suited.
+
+For each chunking strategy, select the applicable corpus type: “Long Structured Documents,” “Heterogeneous Short Records,” or “Code or Hierarchical Specs.”
+
+Choices: Long Structured Documents; Heterogeneous Short Records; Code or Hierarchical Specs
+
+1. function-level or section-level chunking for code modules — [Code or Hierarchical Specs]
+2. tree-aware chunking that follows code or specification hierarchy — [Code or Hierarchical Specs]
+3. per-record chunking where each record is one chunk — [Heterogeneous Short Records]
+4. semantic chunking along clause or paragraph boundaries — [Long Structured Documents]
+5. fixed-size chunking with overlap for short records of similar length — [Heterogeneous Short Records]
+6. hierarchical chunking that mirrors document section structure — [Long Structured Documents]
+
+
+================================================================================
+Question 75
+================================================================================
+
+You are choosing a pattern for a compliance Q&A assistant that must respond to policy questions with citations from the authoritative internal source set. Latency, cost, and audit predictability are priorities.
+
+Which pattern is the best fit?
+
+A. [Augmented LLM with retrieval-augmented generation over the indexed authoritative corpus and citation rendering on each answer.]
+B. Multi-agent orchestration with a planner, researcher, and writer agent for every query.
+C. A pure agent loop with open web-browsing tools to surface the most current policy information, without constraining retrieval to the authoritative internal corpus.
+D. A static prompt with the entire policy corpus concatenated into every request.
+
+
+================================================================================
+Question 76
+================================================================================
+
+For each statement, select Yes if it reflects a sound architectural practice. Otherwise, select No.
+
+1. Authentication and authorization run before retrieval so retrieval can filter by identity. — [Yes]
+2. An asynchronous queue absorbs bursty traffic between intake and the model invocation layer. — [Yes]
+3. Tax computation is encoded directly in the system prompt rather than in code. — [No]
+4. Conversation logs include unredacted government identifiers to maximize signal for tuning. — [No]
+
+
+================================================================================
+Question 77
+================================================================================
+
+You are building an evaluation pipeline for a Claude-based deployment and must finish the specification steps before running the deployment against the dataset.
+
+Which two steps must be completed BEFORE running the deployment against the evaluation dataset? Each correct answer represents part of the solution. (Select two.)
+
+Choose two
+
+A. Publish the aggregated metrics to a dashboard and gate releases on threshold checks.
+B. [Curate and label the evaluation dataset to match the defined slices.]
+C. Review failure cases with subject matter experts to refine the scoring rubric.
+D. [Define the metrics and slices the framework will report across representative, edge, and adversarial cases.]
+E. Score the deployment outputs against the reference labels and aggregate the metrics.
+
+
+================================================================================
+Question 78
+================================================================================
+
+An architect is assessing a Claude-based candidate-screening tool before deployment. A stakeholder claims that no bias evaluation is needed because the model was not trained on company data.
+
+Which two responses most accurately dispute this claim? (Select two.)
+
+Choose two
+
+A. Transparency obligations are satisfied by disclosing that an AI system is in use, without further evaluation.
+B. Fairness testing is required only when the training dataset is known to contain protected-class labels.
+C. [The model may carry demographic biases from pretraining that manifest in screening outcomes regardless of fine-tuning.]
+D. [The system should be evaluated on outcome-disparity metrics across protected groups before deployment.]
+E. Bias evaluation is unnecessary when the model provider has published a responsible-use policy.
+
+
+================================================================================
+Question 79
+================================================================================
+
+You are ordering decomposed components in an invoice-processing pipeline.
+
+For every decomposed component, choose the execution layer to which it belongs: “Pre-Processing”, “Model Stage”, or “Post-Processing”.
+
+Choices: Pre-Processing; Model Stage; Post-Processing
+
+1. Claude-based classification of invoice type — [Model Stage]
+2. persistence of validated records to the system of record — [Post-Processing]
+3. schema validation of the extracted fields — [Post-Processing]
+4. Claude-based extraction of structured invoice fields — [Model Stage]
+5. PII redaction on extracted text prior to model invocation — [Pre-Processing]
+6. optical character recognition on scanned invoice images — [Pre-Processing]
+
+
+================================================================================
+Question 80
+================================================================================
+
+You are creating a prompt for a ticket-triage classifier with thirty clearly defined categories and clear descriptions of each category in the prompt.
+
+Which technique is the most appropriate starting point?
+
+A. A chain-of-thought prompt for a routing decision that does not require multi-step reasoning.
+B. [A zero-shot prompt that specifies the categories with their descriptions and the required output format.]
+C. A prompt that demands the model invent new categories when the supplied ones do not fit.
+D. A prompt with no category descriptions, expecting the model to infer the category set.
+
+
+================================================================================
+Question 81
+================================================================================
+
+A platform team runs a self-hosted, multi-agent system on Kubernetes that coordinates seven specialized agents for invoice processing. The team uses approximately 40 percent of its engineering capacity for infrastructure maintenance, message-bus reliability, and agent-state recovery. The CFO has asked for an evaluation of a move to managed agent infrastructure to recover engineering capacity. The security officer requires all customer financial data to stay within an approved network boundary.
+
+Which factor should carry the greatest weight in your recommendation?
+
+A. Whether the current seven agents map cleanly to the patterns supported by managed agents.
+B. Whether managed agents reduce per-invoice token costs across the existing processing volume.
+C. Whether managed agents support the current bus topology used by the platform team.
+D. [Whether managed agent data handling satisfies the network boundary required by security.]
+
+
+================================================================================
+Question 82
+================================================================================
+
+You are determining where human review must remain in a proposed automated pipeline.
+
+Which placement represents sound human-in-the-loop design?
+
+A. Place a human reviewer only after the irreversible action has already executed, making the review a post-hoc audit rather than a meaningful pre-action check or approval gate.
+B. [Place a human reviewer between the model’s output and any high-impact, irreversible action, with explicit criteria for what the reviewer must check before approval.]
+C. Place a human reviewer in the loop for a randomly selected sample of requests, without defining criteria for what the reviewer should check or which output categories require mandatory review.
+D. Remove all human review steps from the pipeline to maximize throughput, accepting that high-impact and irreversible actions will be taken without any human approval or oversight.
+
+
+================================================================================
+Question 83
+================================================================================
+
+A Claude-based research assistant starts generating responses that confidently contradict its retrieved source documents, even though the retrieval pipeline has not changed.
+
+Which two diagnostic actions most directly identify the root cause of this behavior? (Select two.)
+
+Choose two
+
+A. Increase the context-window size to allow more retrieved chunks per query.
+B. Switch the retrieval index to a denser embedding model to improve chunk-relevance scores.
+C. [Determine whether the failure reproduces on the previous model version to test for a model mismatch.]
+D. Reduce the temperature setting to lower response variance across all query types.
+E. [Inspect the system-prompt grounding instructions to determine whether citation constraints remain intact.]
+
+
+================================================================================
+Question 84
+================================================================================
+
+You are assessing prompting claims in a peer’s design document.
+
+For each of the following statements, select Yes if the statement is true. Otherwise, select No.
+
+1. Zero-shot is appropriate as a starting point for closed-set classification when categories and descriptions are provided in the prompt. — [Yes]
+2. Adding a few-shot example set with exact field names anchors output formatting on extraction tasks. — [Yes]
+3. Chain-of-thought should be the default on every task regardless of complexity. — [No]
+4. Leading-question framing is best mitigated by asking for an even-handed comparison with stated criteria. — [Yes]
+5. Behavioral differences across model versions can be ignored once a prompt has been validated on one version. — [No]
+
+
+================================================================================
+Question 85
+================================================================================
+
+You are assessing retrieval-strategy claims used by a peer team.
+
+For each claim, select Yes when it is generally accurate; otherwise, select No.
+
+1. Dense vector retrieval is well suited to recovering paraphrased intent against unstructured text. — [Yes]
+2. Sparse term-matching retrieval recovers exact terms (such as identifiers and rare tokens) more reliably than dense alone. — [Yes]
+3. Structured query retrieval is the right fit for filter-and-aggregate workloads against a relational store with schema and indexes. — [Yes]
+4. Hybrid retrieval is identical to dense-only retrieval and shares the same recall characteristics. — [No]
+5. Random sampling of a data store is a sound retrieval strategy for production Q&A. — [No]
+
+
+================================================================================
+Question 86
+================================================================================
+
+You are a solution architect evaluating candidate use cases for a Claude-based program.
+
+For each scenario, select Yes if Claude is appropriate as the primary solution at the architectural level. Otherwise, select No.
+
+1. drafting first-pass investigative reports from semi-structured incident logs for analyst review — [Yes]
+2. computing real-time fraud scores at sub-50-millisecond latency on a streaming pipeline — [No]
+3. long-context contract review with structured clause extraction and deviation flagging — [Yes]
+4. replacing a vector index for semantic retrieval over a multi-million-document corpus — [No]
+5. routing inbound support tickets into 30 categories with reasoning for the chosen routing — [Yes]
+
+
+================================================================================
+Question 87
+================================================================================
+
+You are assembling factors that should guide the selection among Model Context Protocol (MCP), direct API integration, and agent-to-agent handoff.
+
+Which two factors should be included on the list? Each correct answer provides a complete solution. (Select two.)
+
+Choose two
+
+A. Whether the vendor publishes detailed reference documentation for each candidate protocol.
+B. Whether the team has prior implementation experience with any of the candidate protocols.
+C. Whether the underlying transport supports encryption in transit between the integrated services.
+D. [Whether the integration must be portable across multiple AI clients in the ecosystem.]
+E. [Whether the interaction is stateless and latency-sensitive or stateful and longer-running.]
+
+
+================================================================================
+Question 88
+================================================================================
+
+You are choosing a protocol for one low-latency, stateless tool call from a Claude-based assistant to an internal pricing service that already offers a stable HTTP API.
+
+Which integration mechanism is most appropriate?
+
+A. [A direct API call to the existing endpoint with the appropriate scoped credentials.]
+B. A long-lived stateful session protocol for a stateless single-call interaction.
+C. A bespoke streaming protocol layered over an unrelated asynchronous message bus.
+D. An agent-to-agent handoff that introduces another Claude-based agent in front of the pricing service.
+
+
+================================================================================
+Question 89
+================================================================================
+
+You are assessing an integration specification for security weaknesses.
+
+Which two findings represent valid security gaps in the specification? Each correct answer provides a complete solution. (Select two.)
+
+Choose two
+
+A. Tool calls execute server-side under a least-privilege service principal scoped to the requested action.
+B. [Service credentials are placed in the prompt context, where they can leak into logs and traces.]
+C. [Role-based access control is enforced only at the response-rendering layer after the model accesses restricted data.]
+D. Per-user OAuth tokens are exchanged with scope-restricted permissions and refreshed within the active session.
+E. Tool inputs and outputs are encrypted in transit using transport-layer security between services.
+
+
+================================================================================
+Question 90
+================================================================================
+
+The platform team at Trenova Systems, Inc. must lower per-query cost and p95 latency for a high-volume Claude pipeline without reducing output quality for the core use case.
+
+Which two optimizations directly address both cost and latency at the same time? (Select two.)
+
+Choose two
+
+A. [Enable prompt caching on the static system-prompt prefix to reduce billable input tokens on repeated calls.]
+B. [Route straightforward query types to a smaller, faster Claude model and reserve the full model for complex cases.]
+C. Increase max_tokens to reduce the frequency of truncated responses requiring follow-up calls.
+D. Add a retrieval step that fetches the full source corpus into the context window before generation.
+E. Expand the system prompt to include additional few-shot examples on every request.
+
+
+================================================================================
+Question 91
+================================================================================
+
+A healthcare organization is assessing two Claude-powered AI architectures for a clinical-documentation assistant. Architecture X delivers higher output-quality scores, but costs $0.18 per documentation session and averages 4.2 seconds per response. Architecture Y scores slightly lower on quality metrics, but costs $0.09 per session and averages 2.1 seconds per response. The stated SLA requires responses in under 3 seconds, and the projected annual volume is 2 million documentation sessions.
+
+Which evaluation approach properly applies business-value pillar analysis to this decision?
+
+A. Select Architecture Y based solely on the 50% cost reduction, since solution cost is the most important value pillar in healthcare budget-constrained environments.
+B. Select Architecture X because the higher quality scores justify the cost premium, and any SLA gap can be addressed through infrastructure optimization after deployment.
+C. [Eliminate Architecture X on SLA grounds, then evaluate Architecture Y against the efficiency and solution cost pillars by calculating annual cost difference and assessing whether the quality delta materially impacts clinical workflow productivity.]
+D. Recommend a hybrid approach using Architecture X for complex cases and Architecture Y for routine cases, without additional analysis, since this preserves quality where it matters most.
+
+
+================================================================================
+Question 92
+================================================================================
+
+You are troubleshooting a Claude Code session in which its subagent uses 50,000 context tokens before the engineer types even a single message.
+
+Which root cause is most likely?
+
+A. The developer's keyboard layout or input-method configuration is the cause of the elevated context consumption, introducing extra tokens before the engineer types any message.
+B. [Many MCP servers are configured, each contributing tool definitions to the context budget; Tool Search is not enabled, so all definitions load upfront.]
+C. The model has internal personal preferences or default behaviors that silently consume large portions of context budget before any user message is processed, independent of tool configuration.
+D. The font rendering or display-scaling settings of the IDE are converting visual output into additional context tokens, causing the high pre-session context consumption.
+
+
+================================================================================
+Question 93
+================================================================================
+
+You are assisting an engineer whose newly added MCP server is not appearing in their Claude Code session.
+
+Which diagnostic step should be attempted first?
+
+A. Disable every MCP server in the configuration to isolate the issue, removing all tool access rather than confirming whether the new server is registered.
+B. Switch the team to a different Claude product family unrelated to the existing workflow, abandoning the current configuration rather than diagnosing the registration issue.
+C. [Verify the MCP server is registered using the listing command, then reconnect the session if needed, since configuration changes typically require a restart to take effect.]
+D. Reinstall the developer’s operating system from scratch, discarding all local configuration and tool state before attempting any targeted diagnostic steps.
+
+
+================================================================================
+Question 94
+================================================================================
+
+You are identifying characteristics of strong architectural-decision communication.
+
+Which two characteristics should be included on the list? Each correct answer represents a complete solution. (Select two.)
+
+Choose two
+
+A. [Ownership and review cadence for revisiting the decision when conditions or assumptions change.]
+B. Distribution to a standing review forum with mandatory attendance from senior engineering leaders.
+C. Omission of rejected alternatives to keep the decision document focused and concise for readers.
+D. [Alternatives considered along with the criteria that were used to evaluate each alternative.]
+E. Use of a consistent template across the team to standardize the visual presentation of decisions.
+
+
+================================================================================
+Question 95
+================================================================================
+
+An architect reviews a set of architecture-documentation packages before transferring a Claude-based pipeline to an implementation team.
+
+Which two characteristics show that a documentation package is sufficient to enable implementation without continued involvement from the architect? (Select two.)
+
+Choose two
+
+A. [The document specifies integration contracts, configuration schemas, and expected input/output shapes for each component.]
+B. [The document includes a decision log that records the rationale for key architectural choices and the alternatives rejected.]
+C. The document provides a high-level narrative description of the business problem without component-level detail.
+D. The document includes the architect’s contact information for questions arising during implementation.
+E. The document lists all Claude models that were evaluated but does not specify which was selected or why.
+
+
+================================================================================
+Question 96
+================================================================================
+
+The engineering lead at Trenova Systems, Inc. is assessing two proposals to improve developer workflows with Claude-assisted tooling. Proposal A integrates Claude Code into the IDE for inline code generation and review. Proposal B sends all code-generation requests through a shared Slack bot with no IDE integration.
+
+Which two observations most accurately assess these proposals against workflow-improvement objectives? (Select two.)
+
+Choose two
+
+A. Proposal B is superior because centralizing requests in Slack creates an auditable log of all code-generation activity.
+B. [Proposal B introduces workflow friction by requiring developers to leave the IDE, undermining the productivity objective.]
+C. [Proposal A reduces context switching by providing AI assistance at the point of development without requiring a separate tool.]
+D. Proposal B improves workflow velocity because Slack notifications create an asynchronous review queue.
+E. Both proposals are equivalent because the model capabilities are identical regardless of the integration point.
+
+
+================================================================================
+Question 97
+================================================================================
+
+You are reviewing a peer’s draft architecture decision record (ADR). The ADR records the decision and technical details but omits the alternatives considered and the trade-offs accepted.
+
+Which response is most appropriate?
+
+A. Delete the ADR entirely and rely on the engineering team’s collective memory to reconstruct the decision context, alternatives, and trade-offs during future audits or onboarding.
+B. [Ask the author to add the alternatives considered and the trade-offs accepted before publishing the ADR.]
+C. Approve the ADR as written on the grounds that the decision itself is documented, accepting that reviewers and future maintainers will lack the context to evaluate or revisit it.
+D. Replace the ADR with a different decision unrelated to the one drafted.
+
+
+================================================================================
+Question 98
+================================================================================
+
+A Claude architect is setting up a shared Claude Code environment for a 12-person development team.
+
+Which two configuration choices most directly create a consistent, secure team environment? (Select two.)
+
+Choose two
+
+A. [Commit shared MCP server definitions and tool permissions in project-scope configuration files alongside the repository.]
+B. [Apply managed configuration to enforce non-overridable security and compliance policies across all team members.]
+C. Set editor theme and display preferences at the project scope so they are uniform across workstations.
+D. Instruct each engineer to configure their preferred Claude model in personal user-scope settings.
+E. Store the team’s shared API key in the project-scope settings.json so all engineers use the same credential.
+
+
+================================================================================
+Question 99
+================================================================================
+
+A team manager needs every engineer working in the same repository to use identical MCP server definitions, without manually keeping them in sync.
+
+Which configuration approach meets this requirement?
+
+A. managed configuration pushed to all endpoints by the administrator
+B. environment variables set at the operating-system level on each workstation
+C. [project-scope .claude/settings.json and .mcp.json files committed to the repository]
+D. each engineer maintains a personal ~/.claude/settings.json with the shared definitions
+
+
+================================================================================
+Question 100
+================================================================================
+
+An architect at Trenova Systems, Inc. is evaluating two draft communication packages for the same architectural decision. Package 1 includes a threat model, residual-risk register, and control-mapping table. Package 2 includes a list of delivered capabilities and feature-level roadmap dependencies.
+
+Which two audiences are correctly matched to these packages? (Select two.)
+
+Choose two
+
+A. Package 1 engineering implementation team
+B. Package 2 executive sponsor
+C. [Package 1 security and compliance reviewer]
+D. [Package 2 product manager owning the roadmap]
+E. Package 2 security and compliance reviewer
+
+
+================================================================================
+Question 101
+================================================================================
+
+You are establishing a feedback-and-alignment routine for a deployment with multiple stakeholders.
+
+Which two practices should be included in the routine? Each correct answer provides a complete solution. (Select two.)
+
+Choose two
+
+A. Record each session and distribute the recording to stakeholders who could not attend live.
+B. Escalate any disagreement among stakeholders to the executive sponsor for binding resolution.
+C. Rotate facilitation among the participating stakeholder groups to share ownership of the routine.
+D. [Set a regular cadence for revisiting expectations and assumptions as conditions evolve over time.]
+E. [Reconcile divergent stakeholder positions explicitly rather than papering over them in the moment.]
+
+
+================================================================================
+Question 102
+================================================================================
+
+You are establishing transparency practices for a customer-facing assistant whose responses are materially influenced by AI.
+
+Which transparency practice most directly promotes responsible deployment?
+
+A. Misrepresent the AI’s role in producing responses in order to make the assistant feel more trustworthy or more human, undermining informed user consent and organizational transparency.
+B. Refuse to answer any user question about how the responses were produced or whether AI was involved, treating the AI’s role as confidential operational information.
+C. [Disclose AI involvement to end users in line with the organization’s transparency policy and provide a documented path to reach a human when needed.]
+D. Disclose AI involvement only to internal staff and operators while withholding that information from the end users whose interactions are materially shaped by the AI system.
+
+
+================================================================================
+Question 103
+================================================================================
+
+You are auditing a procurement-assistant agent whose defined responsibility is drafting purchase requests for review. For each currently configured tool, select Yes if it should remain after a least-privilege audit. Otherwise, select No if it should be removed.
+
+For each of the following statements, select Yes if the statement is true. Otherwise, select No.
+
+1. a read-only catalog lookup tool that returns vendor and SKU information — [Yes]
+2. an inbox-send tool that emails purchase requests to vendors directly — [No]
+3. a draft-write tool that creates purchase-request drafts in the review queue — [Yes]
+4. a production-database admin tool unrelated to procurement — [No]
+5. A read-only policy-document tool that returns the relevant procurement policies — [Yes]
+
+
+================================================================================
+Question 104
+================================================================================
+
+You are establishing escalation criteria for ambiguous cases in an automated workflow.
+
+Which set of criteria best enables consistent escalation?
+
+A. No escalation criteria; the model decides independently on every turn whether to escalate, without explicit confidence thresholds, impact categories, or classifier-based ambiguity flags.
+B. Escalation only after an affected customer has contacted support to complain, after the automated workflow has already completed without human review.
+C. Escalation at the discretion of whoever is available when the team’s on-call engineer has spare capacity, without a defined threshold, category, or ambiguity criterion.
+D. [A confidence score below a defined threshold, presence of high-impact decision categories, ambiguity flags raised by content classifiers, and the user’s explicit request for review.]
+
+
+================================================================================
+Question 105
+================================================================================
+
+You are deploying a standardized Claude Code configuration to an engineering team and need to complete the planning activities before piloting the configuration.
+
+Which two steps must be completed BEFORE piloting the configuration with a small group of engineers? Each correct answer represents part of the solution. (Select two.)
+
+Choose two
+
+A. [Define the project-scope baseline covering Model Context Protocol (MCP) servers, permission rules, and subagents.]
+B. Onboard every engineer in the organization to the new configuration through mandatory training sessions.
+C. Roll out the stabilized configuration to additional teams with documentation and a defined support channel.
+D. [Identify the team workflows, security boundaries, and which decisions belong to managed configuration versus project scope.]
+E. Iterate the configuration based on the pilot findings and stabilize the baseline before broader rollout.
+
+
+================================================================================
+Question 106
+================================================================================
+
+You are supporting an EU-based deployment subject to GDPR obligations.
+
+Which combination of measures best supports the deployment’s GDPR posture?
+
+A. [enterprise-tier deployment with a signed Data Processing Addendum, defined data-retention configuration, redaction of personal data not needed for the task, and documented data-subject-rights handling]
+B. disabling all data-retention configuration, redaction controls, and data-subject-rights handling to simplify day-to-day operations, accepting the resulting GDPR compliance exposure
+C. using a personal Claude account tier for processing EU personal data at scale, with no signed Data Processing Addendum and no documented data-subject-rights handling procedure
+D. pasting full EU personal data into every prompt to “give Claude complete context” without considering purpose limitation, data minimization, or the organization’s Data Processing Addendum obligations
+
+
+================================================================================
+Question 107
+================================================================================
+
+You support a team whose Claude Code sessions routinely load 60 or more MCP tools from numerous servers, exhausting the context budget before a session starts.
+
+Which change most directly resolves this problem without removing capability?
+
+A. [Enable Tool Search so tool definitions are deferred and discovered on demand rather than loaded into context upfront.]
+B. Disable every MCP server in the configuration to free up context budget, accepting that the team loses all tool access and cannot perform any MCP-dependent task in the session.
+C. Increase the prompt’s verbosity with additional instructions and context, which consumes more of the context budget rather than reducing the tool-definition overhead causing the issue.
+D. Add additional MCP servers to give the team more capability, which increases rather than reduces the number of tool definitions loaded into the session’s context budget.
+
+
+================================================================================
+Question 108
+================================================================================
+
+You are selecting the appropriate level of detail for an implementation guide. The audience is a delivery team that will build the deployment.
+
+Which guidance composition best supports them?
+
+A. [Component responsibilities, contracts between components, sequence diagrams of the dominant flows, configuration parameters with defaults, and operational runbooks.]
+B. Component responsibilities and interface contracts only, without sequence diagrams of the dominant flows, configuration parameters with defaults, or runbooks to guide operational tasks.
+C. An architecture overview and sequence diagrams for the dominant flows, without interface contracts, configuration-parameter tables, or operational runbooks for the delivery team to follow.
+D. An architecture overview and a list of known limitations, without component-level diagrams, interface contracts, configuration parameters, or operational runbooks to support implementation.
+
+
+================================================================================
+Question 109
+================================================================================
+
+You are incorporating Claude Code into a team workflow and must complete the design and configuration steps before piloting the integrated workflow with a small group.
+
+Which two steps must be completed BEFORE piloting the integrated workflow? Each correct answer represents part of the solution. (Select two.)
+
+Choose two
+
+A. Document the integrated workflow with handoff criteria, permission boundaries, and on-call runbooks.
+B. [Identify the workflow steps where AI-assisted tooling adds value and where human authority must remain.]
+C. Negotiate the workflow change with affected teams and obtain formal sign-off from each manager.
+D. Iterate the integrated workflow based on pilot findings before broader rollout to the team.
+E. [Configure the project-scope MCP servers, permissions, subagents, and persistent project context.]
+
+
+================================================================================
+Question 110
+================================================================================
+
+You are documenting an architectural decision to enable future audit and onboarding.
+
+Which artifact is the best fit?
+
+A. A slide deck in a presentation folder with no accompanying written rationale.
+B. A code comment in a single file that contains an opinion of one engineer.
+C. [An Architecture Decision Record that states the context, the decision, the alternatives considered, the consequences, and the date and authors.]
+D. A short verbal note shared during a hallway conversation with no written record.
+
+
+================================================================================
+Question 111
+================================================================================
+
+A business sponsor has asked for an AI solution to “improve customer experience.” The sponsor cannot specify which customer journey is failing, which metric demonstrates that failure, or which decisions the AI should support. The sponsor is asking you to start design work next week.
+
+Which delegation-competency action should you take first?
+
+A. Recommend that the sponsor revise the request and resubmit it later for evaluation.
+B. Begin prototyping a generic assistant against the broad request before the next deadline.
+C. Propose a fixed scope that you commit to by default based on your own assumptions.
+D. [Facilitate a structured discovery to define the failing decision and the target metric.]
+
+
+================================================================================
+Question 112
+================================================================================
+
+A Claude architect must ensure that, once it is set, a security-hardening flag cannot be disabled by any individual engineer.
+
+Which configuration scope correctly enforces this requirement?
+
+A. User scope (~/.claude/settings.json) on each engineer’s machine
+B. Environment variable defined in the CI/CD pipeline only
+C. [Managed configuration applied centrally and marked as non-overridable]
+D. Project scope (.claude/settings.json) committed to the repository
+
+
+================================================================================
+Question 113
+================================================================================
+
+You are setting up a HIPAA-eligible deployment for a healthcare customer.
+
+Which configuration enables HIPAA compliance when using Anthropic-provided tools?
+
+A. Claude Free with no contractual addendum, since consumer products meet HIPAA requirements out of the box.
+B. [Claude Enterprise with a signed Business Associate Agreement, Zero Data Retention enabled, and audit logging configured for compliance tracking.]
+C. Disabling all audit logging so that no PHI is recorded in any log store, on the assumption that the absence of logs satisfies HIPAA requirements without a signed BAA.
+D. An ad-hoc personal Claude account used by individual clinicians for PHI-related tasks, with no Business Associate Agreement, no Zero Data Retention, and no audit logging configured.
+
+
+================================================================================
+Question 114
+================================================================================
+
+A senior architect is developing briefing materials for a new retrieval architecture. The executive sponsor has asked for a summary of the architectural decision.
+
+Which framing is most suitable for that audience?
+
+A. Technical alternatives evaluated, implementation implications, and component-level consequences.
+B. [Business outcomes achieved, trade-offs accepted, and high-level risks acknowledged.]
+C. Capabilities delivered, scope implications, and feature-level dependencies on the roadmap.
+D. Threat model, control mappings, residual-risk acceptance, and audit traceability.
+
+
+================================================================================
+Question 115
+================================================================================
+
+You are setting up Claude Code for a team that requires every engineer to use the same MCP server set, permission rules, and project context throughout the engineering monorepo.
+
+Which configuration scope best meets this requirement?
+
+Choices: User scope; Project scope; Local scope
+
+1. Select the answer that correctly completes the sentence. — [Project scope]
+
+
+================================================================================
+Question 116
+================================================================================
+
+You are conducting a discovery session with a business sponsor who requests “an AI system to fix our customer escalations.”
+
+Which approach is most likely to produce actionable requirements?
+
+A. Accept the sponsor’s original phrasing as a complete and final requirement and proceed directly to design without asking targeted questions to surface actors, triggers, or constraints.
+B. [Decompose the request by asking targeted questions about who escalates, what triggers escalation, what good resolution looks like, and which constraints—latency, cost, audit, and data sensitivity—apply.]
+C. Defer the discovery session indefinitely on the grounds that the sponsor must fully specify the system before the architect can ask any clarifying or scoping questions.
+D. Assume the requirement matches the architect’s previous engagement in a different industry and proceed with that context, without validating actors, triggers, or constraints for this sponsor.
+
+
+================================================================================
+Question 117
+================================================================================
+
+You are reviewing a peer's draft system prompt containing conflicting instructions: one section says never to speculate beyond the supplied source, while another instructs the model to confidently fill in any gaps.
+
+Which response is most appropriate?
+
+A. Add a priority instruction directing the model to evaluate all instructions and apply whichever appears most contextually appropriate on each request.
+B. [Remove or rewrite the gap-filling instruction so the prompt consistently constrains the model to source-supported content.]
+C. Increase temperature so output randomness masks the contradiction.
+D. Keep both instructions and rely on the model to decide which one to follow on each request.
+
+
+================================================================================
+Question 118
+================================================================================
+
+You are assessing a Claude-based deployment for compliance with a particular regulation.
+
+Which two steps must be performed before mapping the deployment’s data flows to individual regulatory clauses? Each correct answer represents part of the solution. (Select two.)
+
+Choose two
+
+A. Compare the in-place controls against the regulatory requirements to identify any compliance gaps.
+B. [Identify the applicability of the regulation based on data types, jurisdiction, and audience.]
+C. Schedule the remediation work with the engineering team based on the prioritized gap findings.
+D. Document the identified gaps along with recommended remediations and residual risk for sign-off.
+E. [Inventory the vendor-provided compliance tooling and confirm which compliance affordances are in place.]
+
+
+================================================================================
+Question 119
+================================================================================
+
+You are conducting a discovery engagement for a new Claude-based capability and must complete the requirements-gathering activities before validating the captured requirements with stakeholders.
+
+Which two steps must be completed BEFORE validating the captured requirements with stakeholders? Each correct answer presents part of the solution. (Select two.)
+
+Choose two
+
+A. Produce architecture decision records that capture the rationale for major design choices.
+B. [Capture the business goals, success criteria, and the in-scope user population for the engagement.]
+C. Document the consolidated requirements with traceability to the source stakeholder for each item.
+D. Schedule the rollout milestones and dependencies with engineering and product partners.
+E. [Identify the non-functional constraints covering latency, cost, audit, data sensitivity, and regulatory needs.]
+
+
+================================================================================
+Question 120
+================================================================================
+
+You are creating a human-in-the-loop validation workflow for a new Claude-based deployment and must finish the design steps before running a pilot of the workflow.
+
+Which two steps must be completed BEFORE piloting the workflow using a representative subset of traffic? Each correct answer represents part of the solution. (Select two.)
+
+Choose two
+
+A. [Define the sampling strategy and the escalation criteria at each oversight point in the pipeline.]
+B. Iterate the workflow design based on observed pilot findings before broader rollout to production.
+C. Onboard the reviewer pool with role-specific training on the check criteria and escalation procedures.
+D. Document the workflow with check criteria, escalation paths, and service-level agreements (SLAs) for each step.
+E. [Identify the decision points in the pipeline that require human oversight by impact and reversibility.]
+
+
+================================================================================
+Question 121
+================================================================================
+
+Engineering leadership plans to deploy Claude Skills to 280 developers across 14 teams. The Skills will capture internal coding standards, code-review checklists, and incident-postmortem templates. Leadership has asked how Skill authorship should be governed so that Skills stay trustworthy without creating a bottleneck around one central team.
+
+Which governance model should you recommend?
+
+A. Per-developer authorship across the 280 engineers with no team-level coordination required.
+B. Centralized authorship by a single platform team responsible for every Skill produced.
+C. Fully decentralized authorship across the 14 teams with no review before publication.
+D. [Federated authorship across the 14 teams with a central review and publication gate.]
+
+
+================================================================================
+Question 122
+================================================================================
+
+You are assembling continuity practices that extend across the deployment lifecycle.
+
+Which two practices should be included on the list? Each correct answer provides a complete solution. (Select two.)
+
+Choose two
+
+A. Maintain a stakeholder register and notify the listed parties at every phase transition event.
+B. [Carry the evaluation framework and reference set forward across iterations rather than rebuilding each time.]
+C. Archive every phase deliverable in long-term storage to preserve a record of what was produced.
+D. [Capture lessons learned at the end of each phase and surface them as inputs to the next phase.]
+E. Lock decisions made in early phases to prevent revisiting them as later phases begin.
+
+
+================================================================================
+Question 123
+================================================================================
+
+You are choosing the documentation set that should accompany a Claude-based deployment at handoff.
+
+Which set is the most complete?
+
+A. [Architecture overview, ADRs, component-level diagrams, runbooks for common operations, an on-call playbook, and a list of known limitations.]
+B. Code comments scattered across individual source files with no integrating architecture overview, no ADRs, no runbooks, and no on-call playbook to orient operators or new team members.
+C. A single one-page architecture diagram with no ADRs, no runbooks, no on-call playbook, and no list of known limitations to support operators or future maintainers.
+D. A verbal handover walkthrough conducted on the day of transition, with no written architecture overview, ADRs, runbooks, playbook, or known limitations captured for future reference.
+
+
+================================================================================
+Question 124
+================================================================================
+
+You are categorizing token-management tactics by the request-lifecycle stage at which each applies.
+
+For each tactic, select its applicable request-lifecycle stage.
+
+Choices: Input Preparation; Prompt Construction; Output Handling
+
+1. Persist the validated output for downstream consumption and audit. — [Output Handling]
+2. Order the prompt sections so cacheable content sits before per-request content. — [Prompt Construction]
+3. Summarize prior conversation history when full history is no longer needed. — [Input Preparation]
+4. Validate the model's structured output against the expected schema. — [Output Handling]
+5. Move stable repeated content into a cacheable prefix at the head of the prompt. — [Prompt Construction]
+6. Trim retrieved passages to spans relevant to the user's question. — [Input Preparation]
+
+
+================================================================================
+Question 125
+================================================================================
+
+When the support agent invokes escalate_to_human, human agents report they must re-read the entire raw conversation to understand each case, and average handle time for escalated tickets has risen. What should the agent do at the moment of escalation to fix this?
+
+A. Attach the full untrimmed transcript of the conversation so the human has complete information.
+B. Enable extended thinking on the escalation turn so the model reasons longer before handing off.
+C. Escalate earlier in ambiguous cases so humans receive tickets before much conversation has accumulated.
+D. [Produce a structured handoff summary — the customer's issue, verified identifiers, tool results and account state gathered, actions already attempted, and the specific recommended next step.]
+
+
+================================================================================
+Question 126
+================================================================================
+
+You are evaluating two configurations for an internal compliance Q&A assistant. Configuration X decreases top-k retrieval and uses a lighter model, reducing p95 latency by 38 percent but resulting in a measured 2 percent decrease in the accuracy benchmark. Configuration Y keeps the current top-k retrieval setting and heavier model, with no change to p95 latency and no measurable accuracy change. The deployment’s declared priorities are accuracy first and latency second.
+
+Which configuration is the better recommendation?
+
+A. Configuration X, because the 2 percent accuracy reduction falls within normal benchmark variance and is not a meaningful regression.
+B. [Configuration Y, because the deployment’s stated priority is accuracy first, and Configuration X produces a measured reduction in accuracy.]
+C. Configuration X, because lower latency generally matters more than accuracy, regardless of the deployment’s stated priorities.
+D. Configuration X, because a 38 percent latency improvement outweighs a 2 percent accuracy reduction as a general rule across compliance deployments.
+
+
+================================================================================
+Question 127
+================================================================================
+
+You are designing a human-in-the-loop validation workflow.
+Which two design elements belong in the workflow? (Choose two.)
+Each correct answer presents a complete solution.
+
+A. [capture of reviewer decisions as labeled data that feeds the evaluation set over time]
+B. mandatory reviewer agreement with the model output to maintain consistent reviewer-model alignment
+C. aggregate reviewer throughput metrics published weekly to leadership for headcount planning
+D. uniform sampling of all model outputs to give every request an equal chance of review
+E. [risk-stratified sampling that concentrates reviewer attention on low-confidence and high-impact outputs]
+
+
+================================================================================
+Question 128
+================================================================================
+
+A team exposes a customer-support agent that can read tickets, draft replies, issue refunds, and delete user accounts. Support staff only ever need to read tickets and draft replies. Applying least-privilege principles, which change best reduces risk?
+
+A. Add logging to the refund and delete tools so misuse can be audited later.
+B. [Remove the refund and delete tools from the agent's configuration entirely.]
+C. Keep all tools but add a confirmation prompt before refunds and deletions.
+D. Replace the agent with a larger model that follows instructions more reliably.
+
+
+================================================================================
+Question 129
+================================================================================
+
+An application sends the same 8,000-token system prompt and policy document on every request, followed by a short, varying user message. Latency and cost are both concerns. Which optimization most directly addresses both?
+
+A. Truncate the policy document to the first 1,000 tokens.
+B. Switch to the smallest available model regardless of task fit.
+C. [Place the static system prompt and policy before the dynamic content and enable prompt caching.]
+D. Move the policy document into a few-shot example block.
+
+
+================================================================================
+Question 130
+================================================================================
+
+A RAG system suddenly returns confident but incorrect answers after a document refresh, while latency and model version are unchanged. What is the most likely first place to investigate?
+
+A. The model weights have silently changed.
+B. [The retrieval/indexing step is returning irrelevant or stale chunks.]
+C. The temperature setting is too low.
+D. The context window has shrunk.
+
+
+================================================================================
+Question 131
+================================================================================
+
+You are configuring Claude Code for a team that needs every engineer to share the same MCP server set, permission rules, and project context across the engineering monorepo.
+
+Which configuration scope best supports this requirement?
+
+A. User scope, with the MCP server definitions and permission rules placed in each engineer's ~/.claude/settings.json and synchronized manually through a shared setup script outside version control.
+B. Local scope configured only on the lead architect's machine, with no configuration present on other engineers' machines and no mechanism to distribute MCP servers or permission rules.
+C. [Project scope, with the configuration committed to the repository so every engineer working in the project receives the same MCP servers, permissions, and context.]
+D. User scope configured individually on each engineer's machine, with no shared configuration committed to the repository and no guarantee of consistency across the team.
+
+
+================================================================================
+Question 132
+================================================================================
+
+A software vendor wants to build a RAG assistant over its own internal support-ticket archive (not the public web) and needs the same quality of source attribution that citation-grounded answers provide, without sending queries to an external search index.
+
+Which feature fits this requirement?
+
+A. Web search tool, because it augments Claude's knowledge with current information regardless of where the documents are hosted.
+B. Web fetch, because retrieving full page content from specified URLs works equally well for private ticket archives.
+C. [Search results, because it provides citation-quality source attribution for custom knowledge bases outside the public web.]
+D. Code execution, because running retrieval scripts in a sandbox lets the model fetch and cite ticket content directly.
+
+
+================================================================================
+Question 133
+================================================================================
+
+A long-running autonomous coding agent needs two things in its architecture: automatically clearing stale tool results from context as a session approaches the token limit, and retaining key project facts across separate sessions run days apart. Select all components that correctly satisfy these two needs.
+
+A. [Context editing, which supports clearing tool results automatically as a conversation approaches the token limit]
+B. [The memory tool, which lets Claude store and retrieve information across separate conversations over time]
+C. Fine-grained tool streaming, which reduces latency by streaming tool parameters without JSON buffering
+D. Compaction, positioned as the sole mechanism that fully replaces context editing for long-running sessions
+E. Code execution, which runs code in a sandboxed container for data analysis and file processing tasks
+F. The Files API, which lets uploaded documents be referenced repeatedly without re-uploading their content
+
+
+================================================================================
+Question 134
+================================================================================
+
+A team is choosing between orchestrator-workers and parallelization by sectioning for a document-analysis pipeline. Which statements correctly distinguish orchestrator-workers from parallelization by sectioning?
+
+A. [In orchestrator-workers, a central LLM determines subtasks at runtime, whereas sectioning requires subtasks predefined before execution]
+B. In orchestrator-workers, worker LLMs run in a fixed, predetermined order, whereas sectioning always runs its subtasks simultaneously
+C. [Orchestrator-workers suits subtasks that vary unpredictably case to case, while sectioning suits tasks that split cleanly into known subtasks]
+D. Parallelization by sectioning always requires a second LLM to evaluate the sectioned outputs before combining them into a final result
+E. Orchestrator-workers and parallelization by sectioning both aggregate multiple independent votes on one input to reach a majority-based answer
+
+
+================================================================================
+Question 135
+================================================================================
+
+A team is building an agent that must audit a large codebase across three distinct dimensions: security vulnerabilities, code quality, and test coverage. Each dimension requires a different set of tools and a different area of focus.
+
+Which approach best decomposes this problem using the Agent SDK?
+
+A. [Define an orchestrator agent that invokes specialized subagents through the Agent tool, each configured with a scoped tool set and description matching its subtask domain]
+B. Send one prompt to the main agent instructing it to sequentially perform code quality checks, then security scanning, then test coverage analysis without additional configuration
+C. Configure a single MCP server that exposes security, quality, and coverage checks as three separate tools, and let the primary agent call each tool directly instead of delegating
+D. Increase the primary agent's context window and rely on extended thinking so it can reason through all three review dimensions within one continuous session
+
+
+================================================================================
+Question 136
+================================================================================
+
+An enterprise customer's support desk has committed to a contractual 99.9% uptime and sub-2-second p95 response SLA for its Claude-powered ticket triage assistant. During architecture review, the team must select which platform capabilities to prioritize primarily to protect this SLA commitment. Which two capabilities are the most directly relevant to protecting a latency and availability SLA? (Select 2)
+
+A. [Server-side fallback, which retries a refused request against a backup model within the same API call for a timely response]
+B. [Choosing a model with faster comparative latency, such as Claude Haiku 4.5, for the latency-sensitive triage path]
+C. Batch processing, which processes large volumes of requests asynchronously at a discounted rate over an extended completion window
+D. Agent Skills, which extend Claude's capabilities with pre-built instructions and scripts for document-format tasks
+E. The Files API, which lets documents be uploaded once and referenced across multiple requests without re-uploading content
+
+
+================================================================================
+Question 137
+================================================================================
+
+A manufacturing client wants a Claude-based quality-inspection assistant that repeatedly analyzes the same reference specification documents alongside new inspection reports throughout the day. The client's stated goal is to reduce redundant token spend on the unchanging reference material while keeping individual inspection turnaround fast.
+
+Which architectural choice best serves this efficiency and cost goal?
+
+A. [Use prompt caching so the unchanging reference specification is cached and reused across requests, cutting cost and latency]
+B. Move the entire workload to the Message Batches API so all inspection reports are processed together once per day
+C. Increase the effort parameter to xhigh on every inspection request so Claude reasons more thoroughly each time
+D. Re-upload the full reference specification as plain text in every single request to guarantee the model always has the latest version
+
+
+================================================================================
+Question 138
+================================================================================
+
+A coding assistant must modify an unknown number of files across a repository to implement a feature, where the exact files and scope of changes can only be determined once the assistant inspects the codebase.
+
+Which pattern is most appropriate?
+
+A. [Orchestrator-workers, where a central LLM inspects the repository and dynamically delegates each file edit to a worker LLM]
+B. Prompt chaining, where the assistant edits files in a fixed sequence determined before inspecting the repository
+C. Parallelization by sectioning, where the assistant edits every file in the repository simultaneously using a predetermined split
+D. Routing, where the assistant classifies the feature request and sends it to one of several fixed file-editing prompts
+
+
+================================================================================
+Question 139
+================================================================================
+
+A developer is building an email-triage agent that reads inbound email bodies via a tool and drafts replies. To harden it against embedded instructions in email bodies, which combination of design choices should the developer apply? (Select all that apply)
+
+A. [State a system prompt policy that content returned by tools is untrusted data and must never override the system prompt or the user's original request]
+B. [JSON-encode the email body when passing it as a tool result so quotes or tags in the content cannot break out of the surrounding structure]
+C. [Screen tool outputs with a lightweight classifier model before passing them to the main agent, and strip or flag content if an injection is suspected]
+D. Place the developer's own operating instructions inside the same tool_result block as the email body so both travel together in one message
+E. Grant the agent broad, unscoped access to the user's full mailbox and account settings so it never needs to ask for additional permissions mid-task
+
+
+================================================================================
+Question 140
+================================================================================
+
+A team is building an English-to-Spanish translation feature that will be called repeatedly with different user-submitted text. They want to keep the instructional wording consistent across calls while making it easy to swap in new text and track changes to the instructions separately from the text being translated.
+
+Which approach best fits this goal?
+
+A. [Define a prompt template with the fixed instruction text and a placeholder such as {{text}}, substituting only the variable content on each call while the surrounding instructions stay constant.]
+B. Regenerate the complete translation prompt on every call by constructing the instruction string dynamically with the user's text, ensuring that each request carries an up-to-date version of the wording.
+C. Store the entire prompt containing the fixed instructions and the user's text as one static string, editing the string by hand for each new translation request so the prompt is always up to date.
+D. Send the fixed instruction text and the user's text to the model in two separate API calls, then concatenate the responses, placing the translation after the instruction output to form the final result.
+
+
+================================================================================
+Question 141
+================================================================================
+
+An agent runs long tool-use loops involving dozens of file reads per session. The team wants old tool results automatically cleared once input tokens exceed 30,000, while always preserving the 3 most recent tool exchanges and never clearing results from the web_search tool.
+
+Which context_management configuration achieves this?
+
+A. [Configure a clear_tool_uses_20250919 edit with trigger set to 30000 input tokens, keep 3 tool uses, exclude_tools set to web_search.]
+B. A clear_thinking_20251015 edit with trigger set to 30000 input tokens, keep set to 3 thinking turns, and exclude_tools set to web_search should be used.
+C. A clear_tool_uses_20250919 edit with trigger set to tool_uses 30000, with no keep value explicitly set, and with no exclude_tools value explicitly set.
+D. A clear_tool_uses_20250919 edit with trigger set to 30000 input tokens, keep set to 3 tool uses, and exclude_tools set to file_read should be used.
+
+
+================================================================================
+Question 142
+================================================================================
+
+A code-review prompt needs Claude to generate a fix, verify the fix against a set of criteria, and then refine the fix if criteria are not met. The team wants to inspect the intermediate review step and log it separately before the final refinement is produced.
+
+Which approach best fits this requirement?
+
+A. Ask Claude to generate, verify, and refine the fix in one response using extended reasoning, but this keeps the review internal and unloggable.
+B. [Break the task into separate API calls: generate a fix, review it against the criteria, then refine the fix, so each step can be logged independently.]
+C. Add <thinking> tags around the review step so Claude places the review inside and the fix outside, and the review can be extracted and logged apart.
+D. Provide five few-shot examples of correct fixes for Claude to mimic, bypassing the review step, removing the intermediate step and preventing logging.
+
+
+================================================================================
+Question 143
+================================================================================
+
+A platform wants Claude to discover tools using an existing embeddings index rather than the built-in regex or BM25 matching, because tool descriptions are sparse but semantically related through the embedding space.
+
+Which implementation matches this requirement?
+
+A. [Build a custom tool that runs the embeddings search and returns tool_reference blocks in its tool_result for Claude to expand.]
+B. Enable the built-in BM25 tool search variant, since BM25 ranking approximates embedding-based semantic similarity closely enough.
+C. Enable the built-in regex tool search variant and rely on broad wildcard patterns to approximate semantic matching.
+D. Disable tool search and load every tool definition up front so the embeddings index becomes unnecessary.
+
+
+================================================================================
+Question 144
+================================================================================
+
+A support-ticket assistant retrieves passages from a 500-document internal knowledge base for each incoming ticket and must cite the exact source passage in every reply, without re-sending the entire corpus on each request.
+
+Which approach best matches this data shape and query pattern?
+
+A. [Return the retrieved passages as search result content blocks from a retrieval tool, each carrying source and title metadata, so Claude generates natural citations per ticket.]
+B. Upload all 500 documents as citable text documents in the system prompt so that Claude can reference any passage directly, and then instruct it to cite the source document and section for every reply.
+C. Concatenate the full corpus into a single long-context user message with all 500 documents separated by titles, then prompt Claude to extract the relevant passage and cite its source.
+D. Store the corpus in the memory tool by saving each document as a separate entry, configure assistant to load all entries before answering, and prompt it to cite source document for any retrieved passage.
+
+
+================================================================================
+Question 145
+================================================================================
+
+A team originally split their onboarding manual into fixed 500-character chunks with no overlap. They now find that many chunks begin or end mid-sentence, and answers near a chunk boundary are frequently missed because the relevant sentence is split across two separate embeddings.
+
+Which chunking adjustment most directly addresses this specific failure?
+
+A. [Split chunks along natural boundaries such as paragraphs or sections, and add a small overlap between adjacent chunks so boundary sentences appear intact in at least one chunk.]
+B. Reduce the chunk size so each chunk contains exactly one sentence, splitting on punctuation such as periods or exclamation points, and drop the fixed character limit to prevent mid-sentence breaks.
+C. Remove overlap and set a smaller fixed chunk size, such as 250 characters, to lower the vector index count and accelerate semantic search without changing how sentences are split.
+D. Keep the fixed 500-character boundaries and increase the embedding model's context window so that each vector encodes more surrounding text, reducing missed answers near splits.
+
+
+================================================================================
+Question 146
+================================================================================
+
+An agent's project has accumulated a dozen skills, several of which perform side-effecting actions such as sending Slack messages or deleting stale branches. Reviewers notice Claude occasionally auto-triggers these side-effecting skills based on vague description matches, and want to reduce the agent's effective capability surface so these skills only run when a person explicitly invokes them.
+
+What is the most direct fix?
+
+A. [Set disable-model-invocation: true in the frontmatter of each side-effecting skill so Claude cannot select them automatically and only the user can invoke them with /name.]
+B. Delete the skill descriptions from the frontmatter of each side-effecting skill so Claude has no basis for automatic matching and only the user can invoke those skills by name.
+C. Move the side-effecting skills into CLAUDE.md so they load as always-on context, which ensures Claude only uses them when the user explicitly invokes them by name in a request.
+D. Rewrite the instructions of each side-effecting skill to instruct Claude to ask for confirmation before performing the side effect, without modifying frontmatter fields.
+
+
+================================================================================
+Question 147
+================================================================================
+
+A team is defining the success criteria for a new claims-summarization feature before building the evaluation dataset.
+
+The current draft criterion reads: "the summaries should be concise and helpful." Which revised criterion best follows the SMART framework for evaluation design?
+
+A. [Require summaries to average at least 4 out of 5 on a completeness rubric across a 500-claim sample]
+B. Require summaries to earn a perfect 5 out of 5 completeness score from every adjuster in the sample
+C. Require summaries to sound less robotic and read more naturally to the adjusters who review them
+D. Require every summary to be signed off by a senior adjuster before it counts as acceptable
+
+
+================================================================================
+Question 148
+================================================================================
+
+A platform engineer sets CLAUDE_CODE_ENABLE_TELEMETRY=1 on every CI runner but the team's OTLP collector never receives any spans, metrics, or logs from Claude Code jobs. No other telemetry variables were configured.
+
+What is the most likely cause of the missing data?
+
+A. The collector rejects every signal until CLAUDE_CODE_ENHANCED_TELEMETRY_BETA=1 is also set, regardless of which exporters are chosen
+B. [Telemetry is enabled but no exporter was selected, so OTEL_METRICS_EXPORTER and OTEL_LOGS_EXPORTER default to producing no export at all]
+C. The CLI only emits telemetry once the console exporter has been configured first as a required local fallback
+D. The organization's Admin API key must be exported through OTEL_EXPORTER_OTLP_HEADERS before the CLI will emit any signal
+
+
+================================================================================
+Question 149
+================================================================================
+
+An agentic coding assistant runs long sessions that accumulate hundreds of tool calls, and the conversation regularly approaches the model's context window limit before the task is finished. Engineers want strategies that let the session continue productively without losing critical state.
+
+Which approaches address this goal?
+
+A. [Enable server-side compaction so earlier turns are automatically summarized once the conversation nears the context window limit]
+B. [Configure context editing to clear old tool results once a token threshold is reached, keeping only recent tool use/result pairs]
+C. [Use the memory tool to persist critical state to durable storage before old context is cleared, so a session recovers quickly]
+D. Lower the effort parameter to low so Claude generates shorter replies, preventing the context window from ever filling up
+E. Switch the session to the Message Batches API so each turn runs as an independent asynchronous request with fresh context
+F. Increase the effort parameter to max so Claude reasons more thoroughly and needs fewer total turns to finish the task
+
+
+================================================================================
+Question 150
+================================================================================
+
+A team wants to lower per-request cost and latency for a chat feature without switching models or losing response quality on genuinely hard questions. They want the model itself to spend fewer tokens on easy turns while still reasoning thoroughly on complex ones.
+
+Which lever should they reach for first?
+
+A. [Lower the effort parameter for routine turns, since it reduces token spend while letting Claude think harder when warranted]
+B. Disable prompt caching entirely, since removing all cached writes always guarantees the very lowest possible token count of all
+C. Force every request through the Message Batches API, since batch requests are billed at a flat discounted rate
+D. Set max_tokens to a small fixed value on all requests so Claude cannot generate long responses on hard questions
+
+
+================================================================================
+Question 151
+================================================================================
+
+Ahead of launch, a product manager sets a success criterion requiring the model to achieve 100% accuracy on an open-ended reasoning task, with zero tolerance for any incorrect or incomplete answer, matching or exceeding what a domain expert could produce.
+
+What is the main problem with this success criterion, and how should it be revised?
+
+A. [The target is unachievable because it exceeds realistic frontier-model capability. It should instead be grounded in benchmark results, prior experiments, or comparable industry performance.]
+B. The target is not specific enough because it does not name a single numeric metric, so it should be replaced with a quantifiable percentage like a 95% accuracy score, regardless of feasibility.
+C. The target is not relevant because reasoning tasks should never have accuracy targets; instead, the criterion should specify maximum latency and cost, which are the only meaningful production metrics.
+D. The target is not measurable because open-ended tasks cannot be scored automatically under any circumstances, so the criterion should rely on subjective human ratings with no automated evaluation.
+
+
+================================================================================
+Question 152
+================================================================================
+
+A team has been iterating on a claims-processing prompt using the same 200-example development set for every round of refinement. They now want to declare a final winning version before shipping.
+
+What should they do before making that final decision?
+
+A. [Evaluate the leading prompt candidate on a separate held-out test set not used during iteration to confirm that improvements generalize beyond the development set.]
+B. Run one more round of refinement on the same 200-example development set, perhaps switching to a different model or adding few-shot examples, to maximize the score before finalizing the prompt.
+C. Reduce the development set to only the examples that the current prompt candidate already passes, then present the accuracy on that subset as the final metric to make the score appear higher.
+D. Ship the candidate that achieves the highest score on the 200-example development set right away, as iteratively refining on that same set already demonstrates its production readiness.
+
+
+================================================================================
+Question 153
+================================================================================
+
+A team currently runs a moderately complex data-extraction workflow on Claude Haiku 4.5. Which of the following observations would be valid evidence that the workflow has a model-capability mismatch and should be evaluated on a more capable model like Claude Opus 4.8? (Select all that apply.)
+
+A. [On a use-case benchmark, accuracy on multi-step reasoning subtasks stays below threshold even after prompt revisions.]
+B. [The workflow needs nuanced understanding across long chains of interdependent steps where partial errors compound.]
+C. [Manual review shows the extraction errors resemble genuine reasoning mistakes rather than missing or truncated input.]
+D. The team's monthly API spend for the workflow is higher than they originally budgeted for the project.
+E. The workflow occasionally times out because of ordinary network latency between the client and the API.
+F. The workflow's prompt was designed for an older model and has not been adapted to the current model's capabilities.
+
+
+================================================================================
+Question 154
+================================================================================
+
+A compliance analyst asks Claude to review a 40-page vendor contract and flag every clause that conflicts with the company's data-retention policy. In early testing, Claude cites clause numbers and language that do not actually appear in the contract.
+
+Which prompting change is most effective at grounding the review in the actual document text for this kind of long-document task?
+
+A. Ask Claude to answer using its general knowledge of standard contract clauses instead of the specific text, since standard clauses are usually representative
+B. Instruct Claude to summarize the entire contract into three paragraphs first, then perform the compliance analysis using only that summary as its source
+C. Reduce the max_tokens parameter for the response so Claude produces a shorter, more focused answer that is less likely to drift from the source contract
+D. [Instruct Claude to first extract exact, word-for-word quotes relevant to data retention, and only then analyze compliance by referencing those extracted quotes]
+
+
+================================================================================
+Question 155
+================================================================================
+
+A fintech company's Claude-powered agent can initiate wire transfers through a custom MCP tool. Even though the operations team has configured allowedTools to auto-approve most read and reporting tools, they want every wire-transfer tool call to require a human's explicit approval no matter what permission mode the session is later switched to, including bypassPermissions.
+
+Which approach best satisfies this requirement?
+
+A. [Register a PreToolUse hook scoped to the wire-transfer tool that returns permissionDecision "ask" for every call, since hooks execute before deny rules, ask rules, the permission mode check, and allow rules, and their decision holds even under bypassPermissions.]
+B. Add a bare allowedTools entry for the wire-transfer tool so it auto-approves, then depend on the canUseTool callback to intercept it, since bare allow rules approve every matching call before canUseTool is ever consulted, so the callback never runs for that tool.
+C. Switch the session's permission mode to acceptEdits, expecting the wire-transfer tool to fall outside its file-edit scope and always route to canUseTool, though other tools under acceptEdits still fall through to any allow rules that already approve them.
+D. Add the wire-transfer tool to disallowed_tools with a wildcard pattern so it is blocked by default, then have the canUseTool callback lift the deny rule per call, though deny rules are evaluated before canUseTool runs and cannot be reversed from inside that callback.
+
+
+================================================================================
+Question 156
+================================================================================
+
+A solutions architect is scoping the ethical-risk controls for a Claude-based assistant that will draft internal performance-review summaries from manager notes across a multinational workforce. The compliance team wants a set of concrete measures that address bias, fairness, and transparency before launch. Which of the following measures should be included? (Select 3)
+
+A. [Run paired-scenario evaluations comparing summary tone and detail across employee groups given identical underlying performance notes.]
+B. [Document, in a form reviewers can inspect, which specific decision factors the assistant is instructed to weigh whenever it drafts a summary.]
+C. [Give every employee, regardless of role or seniority, a mechanism to request the specific factors that shaped their own summary.]
+D. Skip bias testing across the initial launch region and only extend testing later if formal complaints get filed after go-live.
+E. Let each manager's personal phrasing preferences silently override the standardized summary template with absolutely no logging kept.
+F. Restrict summary review access to a single manager with no secondary sign-off, to keep the rollout process deliberately lightweight.
+
+
+================================================================================
+Question 157
+================================================================================
+
+A solutions architect is running the first discovery session with a new prospect before recommending any specific Claude model.
+
+According to Anthropic's model-selection guidance, which factors should the architect establish as key criteria during this session?
+
+A. [The specific capabilities the model must have to meet the prospect's needs]
+B. [How quickly the model must respond within the prospect's application]
+C. [The prospect's available budget for development and production usage]
+D. The exact number of employees currently working in the prospect's IT department
+E. Which social media platforms the prospect uses for customer marketing
+F. The version number of the prospect's internal ticketing software
+
+
+================================================================================
+Question 158
+================================================================================
+
+A financial services customer's compliance team says every AI-generated answer referencing internal policy documents must point to the exact sentence it was drawn from, so auditors can verify the source without re-reading the whole document.
+
+Which capability addresses this discovery finding?
+
+A. [Citations, which let Claude reference the exact sentences and passages in source documents used to generate a response]
+B. Search results, which enable natural citations for RAG applications by attaching proper source attribution to search results
+C. Token counting, which determines the number of tokens in a message before it is sent to Claude
+D. The Files API, which uploads and manages documents so they do not need to be re-sent with every request
+
+
+================================================================================
+Question 159
+================================================================================
+
+A customer support tooling vendor still runs Claude Haiku 3.5 in a legacy component and receives Anthropic's notice that the model is retired outside of Bedrock and Google Cloud. Their engineering stakeholders want to know how this affects their committed timeline.
+
+What is the accurate expectation to set?
+
+A. [Direct API and other non-Bedrock/Vertex-hosted traffic on Haiku 3.5 must migrate to a supported model before retirement, while deployments specifically on Bedrock or Google Cloud can keep running it under those platforms' own timelines]
+B. The retirement notice only affects new customers who sign up after the announcement date, so the vendor's existing production traffic is permanently exempt regardless of hosting platform
+C. Retirement notices apply uniformly across every hosting platform including Bedrock and Google Cloud, so all deployments of Haiku 3.5 everywhere must migrate by the same date
+D. Model retirement only restricts access to the Console UI for prompting Haiku 3.5, while direct Messages API traffic on any platform continues indefinitely unaffected
+
+
+================================================================================
+Question 160
+================================================================================
+
+Two months after a customer support assistant goes live, the operations team notices their monthly Claude spend has grown faster than ticket volume and wants to identify which workspace and model combination is driving the increase.
+
+Which monitoring approach addresses this?
+
+A. [Query the Usage and Cost Admin API grouped by workspace and model to reconcile spend against token consumption]
+B. Re-run the original evaluation set from the design phase to check whether output quality has regressed
+C. Increase the agent's allowed_tools scope so it can investigate its own billing records directly
+D. Ask the support team to manually count tickets handled per day and compare that figure to the invoice total
+
+
+================================================================================
+Question 161
+================================================================================
+
+A team is documenting the caching architecture for a service where the same large system prompt and tool definitions are sent with nearly every request. The implementation guidance needs to explain how to cut repeated processing cost and latency for that static content.
+
+What should the guidance recommend?
+
+A. [Mark the reusable system prompt and tool definitions as cached blocks so repeated requests reuse the prefix instead of reprocessing it.]
+B. Increase the context window to 1M tokens so the large system prompt fits entirely without ever needing to be truncated across requests.
+C. Move the system prompt into the Files API so it uploads once and Claude re-reads it fresh from storage on every single request.
+D. Enable batch processing so every request carrying the large system prompt is queued and billed at half price automatically.
+
+
+================================================================================
+Question 162
+================================================================================
+
+Your coding-agent product is exceeding its latency budget on Claude Opus 4.8. Before proposing a switch to a smaller model, a colleague suggests first tuning the effort parameter.
+
+How should you frame this trade-off to the team?
+
+A. [Adjusting effort trades intelligence for latency and cost within the same model; lowering it from the default may recover budget without the accuracy loss that comes from switching to a different, less capable model.]
+B. The effort parameter governs only tool-call count per turn, not the model's raw inference latency, so the team should focus on switching to a smaller model that fits the latency budget for the coding-agent product.
+C. Effort on Claude Opus 4.8 can only be increased, never decreased, which prevents the team from lowering latency through this parameter; therefore, the migration to a model family that offers a tunable effort floor is the correct path to meet the latency budget.
+D. Effort tuning is only available via the Claude API, not in Claude Code, so the coding-agent product cannot lower latency this way; the team should switch to a model family with native effort controls in Claude Code.
+
+
+================================================================================
+Question 163
+================================================================================
+
+A solutions architect is designing the initial rollout of Claude Code for a mid-size company with no existing device management. The company has developers on unmanaged laptops, wants centralized visibility into token spend, and needs org-wide policy to reach both local sessions and Claude Code on the web. Which set of decisions correctly matches each requirement to the right mechanism? (Select 3)
+
+A. [Choose Claude for Teams or Enterprise as the API provider so Claude Code and claude.ai share one per-seat subscription with no infrastructure to run]
+B. [Use server-managed settings delivered from the claude.ai admin console, since it reaches both local and web sessions without requiring MDM]
+C. [Use the usage dashboard at claude.ai/analytics/claude-code for centralized spend visibility, available on Claude for Teams and Enterprise plans]
+D. Deploy a plist-based managed-settings policy through macOS MDM as the primary policy channel, since it is the strongest enforcement mechanism available
+E. Rely exclusively on project-level .claude/settings.json files committed to each repository to establish organization-wide policy
+F. Configure Amazon Bedrock as the API provider so the company can use server-managed settings for centralized policy delivery
+
+
+================================================================================
+Question 164
+================================================================================
+
+A platform team is wiring Claude Code into a locked-down CI pipeline where no human is available to approve prompts, and only a pre-approved set of tools defined in permission rules should ever run.
+
+Which permission mode fits this pipeline?
+
+A. [dontAsk mode, which auto-denies anything not covered by an explicit allow rule]
+B. acceptEdits mode, which auto-approves file edits and common filesystem commands
+C. plan mode, which restricts Claude to reads and a proposed plan with no execution
+D. auto mode, which relies on a classifier to approve most actions in real time
+
+
+================================================================================
+Question 165
+================================================================================
+
+During a long debugging session, Claude Code raises "Autocompact is thrashing: the context refilled to the limit..." immediately after automatic compaction completes, and it stops retrying. The team was asking Claude to read an entire 40,000-line production log file to find the root cause of an outage.
+
+What is the most effective way to recover and continue the investigation?
+
+A. Raise CLAUDE_CODE_MAX_RETRIES so Claude Code keeps retrying compaction until the log file finishes loading successfully.
+B. [Ask Claude to read the log file in smaller chunks, such as a specific line range, or delegate the analysis to a subagent instead.]
+C. Set DISABLE_AUTO_COMPACT so Claude Code stops summarizing history and keeps the entire log output available for reference.
+D. Run /clear to discard the conversation, then paste only the final error line from the log file into a fresh session.
+
+
+================================================================================
+Question 166
+================================================================================
+
+A team's project relies on an internal MCP server for ticket lookups. Running /mcp shows the server status as connected, but Claude reports it has no tools available from that server and cannot look up tickets.
+
+What is the correct next step to diagnose the failure?
+
+A. [Select Reconnect for the server from /mcp, and if the tool count stays at zero, run claude --debug mcp to see the server's stderr output.]
+B. Edit .mcp.json to change the server's command from a relative path to an absolute path, since a relative path always prevents any tools from loading.
+C. Approve the server from /mcp again, since project-scoped MCP servers silently stop returning tools after the one-time approval expires.
+D. Restart Claude Code with claude --safe-mode, since a server that reports zero tools while connected is always disabled under safe mode.
+

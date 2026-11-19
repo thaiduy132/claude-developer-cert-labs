@@ -1,0 +1,552 @@
+{
+  "ccdv-f-q001": {
+    "domain": 7,
+    "domain_name": "Security and Safety",
+    "subdomain": "Guardrails & safe deployment"
+  },
+  "ccdv-f-q002": {
+    "domain": 7,
+    "domain_name": "Security and Safety",
+    "subdomain": "Identity, secrets & key management"
+  },
+  "ccdv-f-q003": {
+    "domain": 8,
+    "domain_name": "Tools and MCPs",
+    "subdomain": "Agentic customisation"
+  },
+  "ccdv-f-q004": {
+    "domain": 8,
+    "domain_name": "Tools and MCPs",
+    "subdomain": "Agentic customisation"
+  },
+  "ccdv-f-q005": {
+    "domain": 6,
+    "domain_name": "Prompt and Context Engineering",
+    "subdomain": "Output handling"
+  },
+  "ccdv-f-q006": {
+    "domain": 6,
+    "domain_name": "Prompt and Context Engineering",
+    "subdomain": "Prompt engineering"
+  },
+  "ccdv-f-q007": {
+    "domain": 6,
+    "domain_name": "Prompt and Context Engineering",
+    "subdomain": "Output handling"
+  },
+  "ccdv-f-q008": {
+    "domain": 1,
+    "domain_name": "Agents and Workflows",
+    "subdomain": "Agent patterns & frameworks"
+  },
+  "ccdv-f-q009": {
+    "domain": 2,
+    "domain_name": "Applications and Integration",
+    "subdomain": "Systems life cycle"
+  },
+  "ccdv-f-q010": {
+    "domain": 6,
+    "domain_name": "Prompt and Context Engineering",
+    "subdomain": "Output handling"
+  },
+  "ccdv-f-q011": {
+    "domain": 8,
+    "domain_name": "Tools and MCPs",
+    "subdomain": "Tool implementation"
+  },
+  "ccdv-f-q012": {
+    "domain": 2,
+    "domain_name": "Applications and Integration",
+    "subdomain": "Claude application design"
+  },
+  "ccdv-f-q013": {
+    "domain": 6,
+    "domain_name": "Prompt and Context Engineering",
+    "subdomain": "Context engineering"
+  },
+  "ccdv-f-q014": {
+    "domain": 5,
+    "domain_name": "Model Selection and Optimization",
+    "subdomain": "Cost & token management"
+  },
+  "ccdv-f-q015": {
+    "domain": 6,
+    "domain_name": "Prompt and Context Engineering",
+    "subdomain": "Context engineering"
+  },
+  "ccdv-f-q016": {
+    "domain": 7,
+    "domain_name": "Security and Safety",
+    "subdomain": "AI application security"
+  },
+  "ccdv-f-q017": {
+    "domain": 8,
+    "domain_name": "Tools and MCPs",
+    "subdomain": "Tool implementation"
+  },
+  "ccdv-f-q018": {
+    "domain": 7,
+    "domain_name": "Security and Safety",
+    "subdomain": "Claude hooks"
+  },
+  "ccdv-f-q019": {
+    "domain": 1,
+    "domain_name": "Agents and Workflows",
+    "subdomain": "Agent patterns & frameworks"
+  },
+  "ccdv-f-q020": {
+    "domain": 1,
+    "domain_name": "Agents and Workflows",
+    "subdomain": "Agent construction with Claude"
+  },
+  "ccdv-f-q021": {
+    "domain": 1,
+    "domain_name": "Agents and Workflows",
+    "subdomain": "Agent construction with Claude"
+  },
+  "ccdv-f-q022": {
+    "domain": 4,
+    "domain_name": "Eval, Testing, and Debugging",
+    "subdomain": "Testing"
+  },
+  "ccdv-f-q023": {
+    "domain": 2,
+    "domain_name": "Applications and Integration",
+    "subdomain": "Software engineering foundations"
+  },
+  "ccdv-f-q024": {
+    "domain": 5,
+    "domain_name": "Model Selection and Optimization",
+    "subdomain": "LLM fundamentals"
+  },
+  "ccdv-f-q025": {
+    "domain": 2,
+    "domain_name": "Applications and Integration",
+    "subdomain": "Claude application design"
+  },
+  "ccdv-f-q026": {
+    "domain": 1,
+    "domain_name": "Agents and Workflows",
+    "subdomain": "Agent patterns & frameworks"
+  },
+  "ccdv-f-q027": {
+    "domain": 2,
+    "domain_name": "Applications and Integration",
+    "subdomain": "Claude application design"
+  },
+  "ccdv-f-q028": {
+    "domain": 2,
+    "domain_name": "Applications and Integration",
+    "subdomain": "Understanding requirements"
+  },
+  "ccdv-f-q029": {
+    "domain": 2,
+    "domain_name": "Applications and Integration",
+    "subdomain": "Systems life cycle"
+  },
+  "ccdv-f-q030": {
+    "domain": 3,
+    "domain_name": "Claude Code",
+    "subdomain": "Settings & permissions"
+  },
+  "ccdv-f-q031": {
+    "domain": 5,
+    "domain_name": "Model Selection and Optimization",
+    "subdomain": "Technical fundamentals"
+  },
+  "ccdv-f-q032": {
+    "domain": 6,
+    "domain_name": "Prompt and Context Engineering",
+    "subdomain": "Prompt engineering"
+  },
+  "ccdv-f-q033": {
+    "domain": 2,
+    "domain_name": "Applications and Integration",
+    "subdomain": "Claude API mechanics"
+  },
+  "ccdv-f-q034": {
+    "domain": 1,
+    "domain_name": "Agents and Workflows",
+    "subdomain": "Agent architecture (workflows)"
+  },
+  "ccdv-f-q035": {
+    "domain": 2,
+    "domain_name": "Applications and Integration",
+    "subdomain": "Understanding requirements"
+  },
+  "ccdv-f-q036": {
+    "domain": 2,
+    "domain_name": "Applications and Integration",
+    "subdomain": "Configuration management"
+  },
+  "ccdv-f-q037": {
+    "domain": 2,
+    "domain_name": "Applications and Integration",
+    "subdomain": "Claude API mechanics"
+  },
+  "ccdv-f-q038": {
+    "domain": 6,
+    "domain_name": "Prompt and Context Engineering",
+    "subdomain": "Context engineering"
+  },
+  "ccdv-f-q039": {
+    "domain": 4,
+    "domain_name": "Eval, Testing, and Debugging",
+    "subdomain": "Debugging"
+  },
+  "ccdv-f-q040": {
+    "domain": 5,
+    "domain_name": "Model Selection and Optimization",
+    "subdomain": "Model selection & trade-offs"
+  },
+  "ccdv-f-q041": {
+    "domain": 2,
+    "domain_name": "Applications and Integration",
+    "subdomain": "Configuration management"
+  },
+  "ccdv-f-q042": {
+    "domain": 6,
+    "domain_name": "Prompt and Context Engineering",
+    "subdomain": "Prompt engineering"
+  },
+  "ccdv-f-q043": {
+    "domain": 4,
+    "domain_name": "Eval, Testing, and Debugging",
+    "subdomain": "Debugging"
+  },
+  "ccdv-f-q044": {
+    "domain": 3,
+    "domain_name": "Claude Code",
+    "subdomain": "CLAUDE.md hierarchy"
+  },
+  "ccdv-f-q045": {
+    "domain": 1,
+    "domain_name": "Agents and Workflows",
+    "subdomain": "Agent architecture"
+  },
+  "ccdv-f-q046": {
+    "domain": 4,
+    "domain_name": "Eval, Testing, and Debugging",
+    "subdomain": "Debugging"
+  },
+  "ccdv-f-q047": {
+    "domain": 5,
+    "domain_name": "Model Selection and Optimization",
+    "subdomain": "Model selection & trade-offs"
+  },
+  "ccdv-f-q048": {
+    "domain": 3,
+    "domain_name": "Claude Code",
+    "subdomain": "Headless mode"
+  },
+  "ccdv-f-q049": {
+    "domain": 2,
+    "domain_name": "Applications and Integration",
+    "subdomain": "Software engineering foundations"
+  },
+  "ccdv-f-q050": {
+    "domain": 5,
+    "domain_name": "Model Selection and Optimization",
+    "subdomain": "Cost & token management"
+  },
+  "ccdv-f-q051": {
+    "domain": 6,
+    "domain_name": "Prompt and Context Engineering",
+    "subdomain": "Context engineering"
+  },
+  "ccdv-f-q052": {
+    "domain": 8,
+    "domain_name": "Tools and MCPs",
+    "subdomain": "MCP server development"
+  },
+  "ccdv-f-q053": {
+    "domain": 5,
+    "domain_name": "Model Selection and Optimization",
+    "subdomain": "LLM fundamentals"
+  },
+  "ccdv-f-q054": {
+    "domain": 2,
+    "domain_name": "Applications and Integration",
+    "subdomain": "Claude API mechanics"
+  },
+  "ccdv-f-q055": {
+    "domain": 7,
+    "domain_name": "Security and Safety",
+    "subdomain": "AI application security"
+  },
+  "ccdv-f-q056": {
+    "domain": 8,
+    "domain_name": "Tools and MCPs",
+    "subdomain": "MCP server development"
+  },
+  "ccdv-f-q057": {
+    "domain": 2,
+    "domain_name": "Applications and Integration",
+    "subdomain": "Software engineering foundations"
+  },
+  "ccdv-f-q058": {
+    "domain": 5,
+    "domain_name": "Model Selection and Optimization",
+    "subdomain": "LLM fundamentals"
+  },
+  "ccdv-f-q059": {
+    "domain": 2,
+    "domain_name": "Applications and Integration",
+    "subdomain": "Claude API mechanics"
+  },
+  "ccdv-f-q060": {
+    "domain": 1,
+    "domain_name": "Agents and Workflows",
+    "subdomain": "Agent architecture"
+  },
+  "ccdv-f-q061": {
+    "domain": 8,
+    "domain_name": "Tools and MCPs",
+    "subdomain": "Tool implementation"
+  },
+  "ccdv-f-q062": {
+    "domain": 4,
+    "domain_name": "Eval, Testing, and Debugging",
+    "subdomain": "Debugging"
+  },
+  "ccdv-f-q063": {
+    "domain": 5,
+    "domain_name": "Model Selection and Optimization",
+    "subdomain": "Technical fundamentals"
+  },
+  "ccdv-f-q064": {
+    "domain": 6,
+    "domain_name": "Prompt and Context Engineering",
+    "subdomain": "Prompt engineering"
+  },
+  "ccdv-f-q065": {
+    "domain": 8,
+    "domain_name": "Tools and MCPs",
+    "subdomain": "MCP server development"
+  },
+  "ccdv-f-q066": {
+    "domain": 7,
+    "domain_name": "Security and Safety",
+    "subdomain": "AI application security"
+  },
+  "ccdv-f-q067": {
+    "domain": 2,
+    "domain_name": "Applications and Integration",
+    "subdomain": "Configuration management"
+  },
+  "ccdv-f-q068": {
+    "domain": 2,
+    "domain_name": "Applications and Integration",
+    "subdomain": "Configuration management"
+  },
+  "ccdv-f-q069": {
+    "domain": 6,
+    "domain_name": "Prompt and Context Engineering",
+    "subdomain": "Output handling"
+  },
+  "ccdv-f-q070": {
+    "domain": 1,
+    "domain_name": "Agents and Workflows",
+    "subdomain": "Agent architecture (workflows)"
+  },
+  "ccdv-f-q071": {
+    "domain": 7,
+    "domain_name": "Security and Safety",
+    "subdomain": "AI application security"
+  },
+  "ccdv-f-q072": {
+    "domain": 6,
+    "domain_name": "Prompt and Context Engineering",
+    "subdomain": "Prompt engineering"
+  },
+  "ccdv-f-q073": {
+    "domain": 5,
+    "domain_name": "Model Selection and Optimization",
+    "subdomain": "Cost & token management"
+  },
+  "ccdv-f-q074": {
+    "domain": 5,
+    "domain_name": "Model Selection and Optimization",
+    "subdomain": "Model selection & trade-offs"
+  },
+  "ccdv-f-q075": {
+    "domain": 8,
+    "domain_name": "Tools and MCPs",
+    "subdomain": "Agentic customisation"
+  },
+  "ccdv-f-q076": {
+    "domain": 1,
+    "domain_name": "Agents and Workflows",
+    "subdomain": "Agent construction with Claude"
+  },
+  "ccdv-f-q077": {
+    "domain": 1,
+    "domain_name": "Agents and Workflows",
+    "subdomain": "Agent construction with Claude"
+  },
+  "ccdv-f-q078": {
+    "domain": 1,
+    "domain_name": "Agents and Workflows",
+    "subdomain": "Agent patterns & frameworks"
+  },
+  "ccdv-f-q079": {
+    "domain": 1,
+    "domain_name": "Agents and Workflows",
+    "subdomain": "Agent patterns & frameworks"
+  },
+  "ccdv-f-q080": {
+    "domain": 5,
+    "domain_name": "Model Selection and Optimization",
+    "subdomain": "Model selection & trade-offs"
+  },
+  "ccdv-f-q081": {
+    "domain": 6,
+    "domain_name": "Prompt and Context Engineering",
+    "subdomain": "Context engineering"
+  },
+  "ccdv-f-q082": {
+    "domain": 2,
+    "domain_name": "Applications and Integration",
+    "subdomain": "Claude application design"
+  },
+  "ccdv-f-q083": {
+    "domain": 1,
+    "domain_name": "Agents and Workflows",
+    "subdomain": "Agent construction with Claude"
+  },
+  "ccdv-f-q084": {
+    "domain": 1,
+    "domain_name": "Agents and Workflows",
+    "subdomain": "Agent construction with Claude"
+  },
+  "ccdv-f-q085": {
+    "domain": 1,
+    "domain_name": "Agents and Workflows",
+    "subdomain": "Agent construction with Claude"
+  },
+  "ccdv-f-q086": {
+    "domain": 3,
+    "domain_name": "Claude Code",
+    "subdomain": "Session management"
+  },
+  "ccdv-f-q087": {
+    "domain": 2,
+    "domain_name": "Applications and Integration",
+    "subdomain": "Claude API mechanics"
+  },
+  "ccdv-f-q088": {
+    "domain": 3,
+    "domain_name": "Claude Code",
+    "subdomain": "Settings & permissions"
+  },
+  "ccdv-f-q089": {
+    "domain": 8,
+    "domain_name": "Tools and MCPs",
+    "subdomain": "Agentic customisation"
+  },
+  "ccdv-f-q090": {
+    "domain": 5,
+    "domain_name": "Model Selection and Optimization",
+    "subdomain": "Model selection & trade-offs"
+  },
+  "ccdv-f-q091": {
+    "domain": 2,
+    "domain_name": "Applications and Integration",
+    "subdomain": "Claude API mechanics"
+  },
+  "ccdv-f-q092": {
+    "domain": 2,
+    "domain_name": "Applications and Integration",
+    "subdomain": "Claude API mechanics"
+  },
+  "ccdv-f-q093": {
+    "domain": 5,
+    "domain_name": "Model Selection and Optimization",
+    "subdomain": "Cost & token management"
+  },
+  "ccdv-f-q094": {
+    "domain": 2,
+    "domain_name": "Applications and Integration",
+    "subdomain": "Claude API mechanics"
+  },
+  "ccdv-f-q095": {
+    "domain": 5,
+    "domain_name": "Model Selection and Optimization",
+    "subdomain": "LLM fundamentals"
+  },
+  "ccdv-f-q096": {
+    "domain": 5,
+    "domain_name": "Model Selection and Optimization",
+    "subdomain": "Cost & token management"
+  },
+  "ccdv-f-q097": {
+    "domain": 1,
+    "domain_name": "Agents and Workflows",
+    "subdomain": "Agent construction with Claude"
+  },
+  "ccdv-f-q098": {
+    "domain": 6,
+    "domain_name": "Prompt and Context Engineering",
+    "subdomain": "Prompt engineering"
+  },
+  "ccdv-f-q099": {
+    "domain": 6,
+    "domain_name": "Prompt and Context Engineering",
+    "subdomain": "Output handling"
+  },
+  "ccdv-f-q100": {
+    "domain": 8,
+    "domain_name": "Tools and MCPs",
+    "subdomain": "Tool implementation"
+  },
+  "ccdv-f-q101": {
+    "domain": 6,
+    "domain_name": "Prompt and Context Engineering",
+    "subdomain": "Prompt engineering"
+  },
+  "ccdv-f-q102": {
+    "domain": 1,
+    "domain_name": "Agents and Workflows",
+    "subdomain": "Agent construction with Claude"
+  },
+  "ccdv-f-q103": {
+    "domain": 7,
+    "domain_name": "Security and Safety",
+    "subdomain": "AI application security"
+  },
+  "ccdv-f-q104": {
+    "domain": 7,
+    "domain_name": "Security and Safety",
+    "subdomain": "AI application security"
+  },
+  "ccdv-f-q105": {
+    "domain": 7,
+    "domain_name": "Security and Safety",
+    "subdomain": "Guardrails & safe deployment"
+  },
+  "ccdv-f-q106": {
+    "domain": 7,
+    "domain_name": "Security and Safety",
+    "subdomain": "Claude hooks"
+  },
+  "ccdv-f-q107": {
+    "domain": 7,
+    "domain_name": "Security and Safety",
+    "subdomain": "Claude hooks"
+  },
+  "ccdv-f-q108": {
+    "domain": 1,
+    "domain_name": "Agents and Workflows",
+    "subdomain": "Agent construction with Claude"
+  },
+  "ccdv-f-q109": {
+    "domain": 8,
+    "domain_name": "Tools and MCPs",
+    "subdomain": "Tool implementation"
+  },
+  "ccdv-f-q110": {
+    "domain": 8,
+    "domain_name": "Tools and MCPs",
+    "subdomain": "Agentic customisation"
+  }
+}

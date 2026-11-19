@@ -30,6 +30,8 @@
 | 4 | Eval, Testing, and Debugging | **2.6%** | ⭐ |
 
 > 💡 Riêng domain 2 + 5 đã chiếm ~50% đề. **Claude API mechanics** xuất hiện ở hầu hết các domain, nên phải nắm thật chắc.
+>
+> 📌 **Mục 12** bổ sung các kiến thức mà bộ 110 câu luyện tập kiểm tra nhưng các mục 1–9 chưa nói rõ (Agent SDK, Batch, hooks, security, debugging...). Nên đọc sau khi học xong các mục chính.
 
 ---
 
@@ -406,7 +408,7 @@ async for message in query(prompt="Review thư mục src/", options=options):
   - *Dài hạn:* lưu ra ngoài (file, DB, **memory tool** `memory_20250818`, CLAUDE.md) để dùng qua nhiều phiên.
 - **Context management trong agent:** compaction (tóm tắt), context editing (xóa kết quả tool cũ), subagent (cô lập), note-taking (ghi chú ra file).
 - **Frameworks bên thứ ba:**
-  - **Strands Agents** (AWS): model-driven, đơn giản, tích hợp tốt với Bedrock.
+  - **Strands Agents** (AWS): model-driven, đơn giản, **model-agnostic** (Anthropic, OpenAI, Bedrock...), **hỗ trợ OpenTelemetry sẵn**.
   - **LangGraph:** agent dạng **đồ thị trạng thái** (node, edge, state), kiểm soát luồng chặt, có checkpoint.
   - **PydanticAI:** type-safe, dùng Pydantic để validate output và tool.
   - → Chọn framework khi cần tính năng của nó. Nhưng framework có thể **che giấu prompt và response**, gây khó debug. Anthropic khuyên nên hiểu code bên dưới.
@@ -687,7 +689,7 @@ if __name__ == "__main__":
 4. **Shared project:** `.claude/settings.json` (commit, chia sẻ cho team)
 5. **User:** `~/.claude/settings.json`
 
-**Permissions:** các rule `allow`, `ask`, `deny`. **`deny` luôn thắng.** Ví dụ:
+**Permissions:** các rule `allow`, `ask`, `deny`. **`deny` luôn thắng.** ⚠️ Permission rules là **ngoại lệ** của thứ tự ưu tiên ở trên: chúng được **gộp (merge)** từ mọi scope chứ không ghi đè nhau, nên `allow` trong `settings.local.json` **không gỡ được** `deny` trong `settings.json` (xem 12.3). Ví dụ:
 ```json
 {
   "permissions": {
@@ -805,6 +807,21 @@ cat log.txt | claude -p "Tóm tắt lỗi"              # pipe input
 18. **Prompt injection gián tiếp** (qua tài liệu hoặc web mà agent đọc) nguy hiểm nhất với agent có tool → least privilege + human approval.
 19. **Đếm token dùng `count_tokens`**, không dùng tiktoken.
 20. **Kiểm tra `stop_reason` trước khi đọc `content`.**
+21. **"Never / must / guarantee" → cơ chế deterministic** (bộ lọc output, validate schema, kiểm tra quyền ở backend, hook). Prompt chỉ là lớp phụ.
+22. **Chẩn đoán bằng trace trước khi sửa.** Đổi model, thêm RAG hay viết lại prompt trước khi biết nguyên nhân là sai.
+23. **Permission rules được merge giữa các scope:** `allow` ở local **không gỡ được** `deny` ở project.
+24. **Thứ tự quyết định của hook:** `deny` > `defer` > `ask` > `allow`. `PostToolUse` không chặn được tool.
+25. **Batch:** tối đa 100.000 request hoặc 256 MB, hết hạn sau 24 giờ, kết quả giữ 29 ngày.
+26. **429 dù dưới giới hạn RPM** → acceleration limits do traffic tăng đột ngột → tăng traffic từ từ.
+27. **413 / 409 / 401 không sửa được bằng streaming hay tăng `max_tokens`.**
+28. **Agent SDK chạy trong CI:** `allowed_tools` + `permission_mode="dontAsk"`.
+29. **Resume phiên Agent SDK:** lấy `session_id` từ SystemMessage `init`, truyền vào `resume`. `persistSession: false` chỉ có ở TypeScript.
+30. **Subagent:** context mới, chỉ message cuối trả về agent cha. Có thể dùng model rẻ hơn. Lồng tối đa 3 cấp mặc định. Bỏ tool `Agent` để cấm tạo subagent con.
+31. **Quy tắc phải sống sót qua compaction → CLAUDE.md** (nạp lại mỗi request). Lưu transcript đầy đủ → hook `PreCompact`.
+32. **Caching cache phần prompt tĩnh, không cache câu trả lời của model.**
+33. **Temperature không liên quan đến context window.** Giảm temperature không làm câu trả lời đúng hơn.
+34. **Tính năng Beta** không được bảo đảm cho production lâu dài.
+35. **Output tự tin không có nghĩa là đúng.** Downstream coi output là dữ liệu chuẩn thì phải validate.
 
 ---
 
@@ -916,6 +933,322 @@ cat log.txt | claude -p "Tóm tắt lỗi"              # pipe input
 - Claude Agent SDK: https://code.claude.com/docs/en/agent-sdk
 - Model Context Protocol: https://modelcontextprotocol.io
 - Anthropic Academy / Skilljar: các khóa "Building with the Claude API", "Introduction to MCP", "Claude Code in Action"
+
+---
+
+## 12. Bổ sung: kiến thức từ bộ 110 câu CCDV-F (lấp lỗ hổng)
+
+> Mục này bổ sung những gì bộ 110 câu trong [labs/claude_study/ccdv-f/CCDV-F_Questions_by_Domain.md](labs/claude_study/ccdv-f/CCDV-F_Questions_by_Domain.md) kiểm tra nhưng các mục 1–9 chưa nói rõ. Ký hiệu **(Qxx)** là số câu trong bộ 110 câu đó, khác với "Câu N" trong [Domain2_Practice.md](Domain2_Practice.md).
+>
+> Bốn câu không được nhắc lại ở đây vì đã nằm trong các mục chính: Q5 và Q12 (JSON schema và structured outputs, mục 1.3 và 4.3), Q33 (streaming, mục 1.1), Q93 (`count_tokens`, mục 2.1).
+
+### 12.0 Ba nguyên tắc xuyên domain (giải được rất nhiều câu)
+
+**① "Luôn luôn / không bao giờ" thì dùng cơ chế deterministic, prompt chỉ là lớp phụ** (Q1, Q17, Q100, Q104)
+
+Prompt là *chỉ dẫn* mang tính xác suất. Yêu cầu bắt buộc phải được thực thi bằng code chạy **ngoài model**:
+
+| Yêu cầu | Chỉ dùng prompt ❌ | Cơ chế deterministic ✅ |
+|---|---|---|
+| Content policy cho output | "Đừng viết nội dung X" | **Bộ lọc output** chặn trước khi tới người dùng (Q1) |
+| Format JSON | "Hãy trả về JSON hợp lệ" | Structured outputs, validate theo schema |
+| Tham số tool đúng schema | Nới lỏng schema cho model "dễ thở" | `strict: true` + validate trước khi chạy tool (Q17, Q100) |
+| Hành động nhạy cảm của agent | "Hãy cẩn thận khi đặt lệnh" | **Kiểm tra quyền ở backend** trước mỗi hành động (Q104) |
+| Không force push / không đọc `.env` | Ghi vào CLAUDE.md | Hook `PreToolUse` exit 2, rule `deny` |
+
+👉 Từ khóa nhận diện trong đề: *never, must, under any circumstances, guarantee, enforce*.
+
+**② Chẩn đoán trước, sửa sau** (Q39, Q43, Q46, Q62)
+
+Khi app có hành vi lạ (từ chối vô cớ, bịa thông tin, output không nhất quán, mất format), bước **đầu tiên** luôn là **đọc trace** để xác định failure mode. Đổi model, thêm RAG hay viết lại prompt **trước khi** biết nguyên nhân đều là đáp án sai.
+
+Trình tự: **observe (trace) → reproduce → classify failure mode → fix → verify bằng eval.**
+
+**③ Đáp án đúng thường "đo lường và có chừng mực"**
+
+Đáp án sai thường cực đoan: bỏ hết, tin model hoàn toàn, đẩy trách nhiệm cho người dùng, hay revert mọi thứ. Đáp án đúng thường:
+- Quyết định **từng trường hợp** dựa trên lý do ban đầu (Q21: không revert hết customization của SDK, mà xét từng cái).
+- **Hỏi rõ mục tiêu** trước khi chọn (Q74: PM nói "dùng model tốt nhất" thì hỏi lại mục tiêu quality/latency/cost).
+- Xác định **thuộc tính nào quan trọng nhất** cho use case, rồi kiểm chứng trên dữ liệu thật (Q13: xử lý cả tài liệu thì suy luận xuyên phần tốt hơn, chia chunk thì trích dẫn chính xác hơn).
+- Không thêm phức tạp khi chưa cần (Q25: không dùng abstraction layer đa nhà cung cấp khi không có nhu cầu đa nhà cung cấp).
+
+---
+
+### 12.1 Domain 1: Agents and Workflows
+
+#### Chọn pattern theo hình dạng bài toán
+
+| Tình huống trong đề | Pattern |
+|---|---|
+| Các bước có tiêu chí thành công riêng, **có vòng lặp qua lại** giữa các bước (Q8) | **Graph-based**: mỗi bước là một node có state, chuyển tiếp có điều kiện |
+| Chạy **cùng một prompt nhiều lần** rồi lấy kết quả đa số (Q79) | **Parallelization – voting** |
+| Chia việc lớn, giao cho subagent chuyên biệt, tổng hợp kết quả (Q19, Q60) | **Orchestrator – subagents** |
+| Một agent cấp trên điều phối, sắp thứ tự các agent chuyên trách và **cô lập context của từng agent** (Q26) | **Manager / supervisor** (hierarchical) |
+| Quy trình cố định, thỉnh thoảng có ca bất thường cần ra quyết định (Q70) | **Workflow** cho luồng chuẩn + **agent** chỉ ở điểm quyết định |
+| Hai giai đoạn khác nhau về input, output và tiêu chí (Q34) | **Tách thành các lần gọi Claude riêng** (prompt chaining) |
+
+**Quản trị hệ multi-agent** (Q45): khi subagent gọi tool thừa, vượt ngân sách token hay mâu thuẫn nhau, hãy củng cố **lớp điều phối**:
+- Đặt **ngân sách tool và token cho từng subagent**.
+- **Validate output theo schema** trước khi chuyển sang bước sau.
+- Xác định **hợp đồng bàn giao** (handoff contract) rõ ràng giữa các bước.
+
+#### Claude Agent SDK: các chi tiết hay ra thi
+
+**Để SDK lo vòng lặp** (Q20). Đã chọn Agent SDK thì dùng tool interface của nó và để SDK xử lý vòng lặp, việc gọi tool và lịch sử. Đừng tự viết lại.
+
+**Built-in tools** (Q84, Q110): `Read`, `Write`, `Edit`, `Bash` (chạy lệnh terminal, **kể cả git**), `Glob`, `Grep`, cùng một số tool web. Task chỉ đọc file, chạy lệnh và tìm code thì **dùng built-in là đủ**, không cần custom tool hay MCP.
+
+**Custom tool cho hệ thống nội bộ** (Q109): viết hàm gọi API nội bộ rồi đăng ký qua **in-process MCP server**: `create_sdk_mcp_server` (Python) hoặc `createSdkMcpServer` (TypeScript).
+
+**Session** (Q83, Q85):
+```python
+# Lần query 1: lấy session_id từ SystemMessage có subtype "init"
+async for msg in query(prompt="Read auth.py", options=opts):
+    if msg.type == "system" and msg.subtype == "init":
+        session_id = msg.session_id
+# Lần query 2: tiếp tục đúng phiên đó, Claude vẫn biết "it" là auth.py
+query(prompt="Refactor it", options=ClaudeAgentOptions(resume=session_id))
+```
+- `persistSession: false` chỉ có ở **TypeScript**: session chỉ nằm trong bộ nhớ, không ghi xuống đĩa. Dùng cho task một lần, không cần resume. **Python luôn lưu session xuống đĩa.**
+
+**Permission mode cho agent chạy tự động** (Q108):
+
+| Mode | Hành vi |
+|---|---|
+| `default` | Hỏi khi cần, hoặc gọi callback `canUseTool` |
+| `acceptEdits` | Tự chấp nhận sửa file |
+| `plan` | Chỉ đọc và lập kế hoạch |
+| **`dontAsk`** | Mọi thao tác lẽ ra phải hỏi sẽ bị **từ chối ngay**, không gọi `canUseTool` |
+| `bypassPermissions` | Bỏ qua mọi kiểm tra (chỉ dùng trong sandbox) |
+
+👉 Agent chạy trong CI, không có người duyệt: dùng `allowed_tools=[...]` + `permission_mode="dontAsk"`. Tool trong danh sách thì chạy, mọi tool khác bị từ chối ngay thay vì treo chờ người duyệt.
+
+**Subagents** (Q76, Q80, Q97, Q102):
+- Định nghĩa bằng `AgentDefinition`. Subagent bắt đầu với **context mới**. Các lần gọi tool và nội dung file nằm trong context của subagent, **chỉ message cuối** được trả về agent cha, nên context chính luôn gọn.
+- Mỗi subagent có thể dùng **model riêng**. Bước đơn giản mà chạy rất thường xuyên (như phân loại cảm xúc) nên giao cho subagent dùng model nhỏ, rẻ như Haiku.
+- Độ sâu lồng nhau **mặc định là 3 cấp** dưới agent chính, chỉnh bằng `CLAUDE_CODE_MAX_SUBAGENT_SPAWN_DEPTH`. Muốn cấm một subagent tạo subagent con: **bỏ tool `Agent`** khỏi `tools` của nó, hoặc thêm `Agent` vào `disallowedTools`.
+
+**Compaction trong agent dài** (Q77):
+- Hook **`PreCompact`** chạy **trước** khi SDK tóm tắt lịch sử, dùng để lưu bản đầy đủ của transcript.
+- Quy tắc phải tồn tại qua mọi lần compaction thì đặt trong **CLAUDE.md**, vì nó được nạp lại ở mỗi request. Chỉ dẫn nằm ở đầu hội thoại có thể bị tóm tắt mất.
+
+#### Framework bên ngoài (Q78)
+
+| Framework | Điểm cần nhớ |
+|---|---|
+| **Strands Agents** (AWS) | **Model-agnostic** (Anthropic, OpenAI, Bedrock...), **hỗ trợ OpenTelemetry sẵn** (xuất trace sang CloudWatch hoặc bất kỳ backend OTLP nào). Hợp với logic tuyến tính, nhiều nhà cung cấp |
+| **LangGraph** | Mô hình hóa workflow thành **đồ thị có hướng**, kiểm soát chi tiết rẽ nhánh và vòng lặp. **Không** do Anthropic phát triển, **không** chỉ dành cho luồng tuyến tính |
+| **Pydantic AI** | Không có sẵn collector gửi trace thẳng tới CloudWatch |
+
+---
+
+### 12.2 Domain 2: Applications and Integration
+
+#### Message Batches API: các con số (Q54, Q59, Q87)
+
+| Giới hạn | Giá trị |
+|---|---|
+| Kích thước một batch | Tối đa **100.000 request** hoặc **256 MB** (chạm mốc nào trước tính mốc đó). Vượt thì bị **từ chối ngay** |
+| Thời gian xử lý | Phải xong trong **24 giờ** kể từ khi tạo. Request chưa xử lý sẽ bị đánh dấu **expired** |
+| Lưu kết quả | Tải được trong **29 ngày** kể từ khi tạo. Sau đó batch vẫn còn nhưng không tải được kết quả |
+| Phạm vi | Batch thuộc về **workspace** tạo ra nó, workspace khác không xem được |
+| Streaming | Request trong batch **không dùng `stream: true`** |
+
+#### Rate limit và lỗi
+
+- **Acceleration limits** (Q91): lượng request tăng **đột ngột** (ví dụ gấp 3 lần trong vài phút) có thể gây 429 **dù vẫn dưới giới hạn RPM công bố**. Cách xử lý: **tăng traffic từ từ** và giữ lưu lượng ổn định.
+- **Thiết kế cho giờ cao điểm** (Q37): biết rõ giới hạn của mình, thiết kế để không vượt, và dùng exponential backoff khi gặp 429.
+- **Lỗi không sửa được bằng streaming hay tăng `max_tokens`** (Q92):
+
+| Lỗi | Cách sửa đúng |
+|---|---|
+| `413 request_too_large` | **Giảm kích thước request**, ví dụ dùng Files API thay vì nhét nội dung trực tiếp |
+| `409 conflict_error` | Giải quyết xung đột: **đọc lại trạng thái hiện tại** rồi mới thử lại |
+| `401 authentication_error` | **Đổi hoặc gia hạn API key** |
+| *Ngược lại:* `stop_reason: max_tokens`, `504` timeout do output quá dài | Tăng `max_tokens` hoặc dùng streaming **thì sửa được** |
+
+- **`signature_delta`** (Q94): xuất hiện ở cuối block thinking khi streaming, ngay trước `content_block_stop`. Nó mang **chữ ký để xác minh tính toàn vẹn** của nội dung thinking. Đây là lý do phải gửi lại block thinking **nguyên vẹn**.
+
+#### Thiết kế ứng dụng
+
+- **Tính năng Beta** (Q82): có thể **thay đổi lớn hoặc bị ngừng**, không được bảo đảm cho production lâu dài. Đừng xây logic cốt lõi (ví dụ pipeline tính tiền) quanh tính năng Beta.
+- **Gọi Claude trực tiếp hay qua abstraction layer** (Q25): không có nhu cầu đa nhà cung cấp thì **gọi trực tiếp bằng SDK**. Abstraction layer chỉ thêm phức tạp và có thể chặn bạn khỏi tính năng riêng của Claude.
+- **Bắt buộc dùng Bedrock** (Q28): gọi Claude qua client của Bedrock, **giữ nguyên logic ứng dụng**.
+- **Vòng đời session** (Q27): định nghĩa rõ **khi nào hết hạn**, **sự kiện nào reset state**, và **khi nào bắt đầu phiên mới**, để context cũ không lẫn sang hội thoại mới.
+
+#### Software engineering foundations
+
+- **Code review một PR tích hợp Claude** (Q23): yêu cầu đưa prompt và model ra **cấu hình** (không hard-code), thêm **xử lý lỗi** cho các lần gọi Claude, và thêm **test** cho phần tích hợp.
+- **Code phình to, khó thêm tính năng** (Q49): **refactor trước** (gộp logic trùng lặp, tách trách nhiệm, đơn giản hóa luồng điều khiển), rồi mới thêm tính năng.
+- **Phân loại lỗi theo mức độ** (Q57): dựa trên **tác động và khả năng tự phục hồi**. Lỗi nghiêm trọng thì gọi người trực (page on-call), lỗi nhẹ thì ghi log để xem sau.
+- **Tham số API bị deprecate ở 40 chỗ** (Q9): viết **regression test** cho hành vi hiện tại trước, rồi **migrate từng đợt** và kiểm chứng sau mỗi đợt, tận dụng thời gian 6 tháng.
+- **Giao thức giao tiếp** (Q31): kết nối **lâu dài, hai chiều, realtime** thì dùng **WebSocket**. Còn streaming của Messages API là SSE, một chiều.
+
+#### Configuration management và vòng đời
+
+- **Gom cấu hình** (Q68): model version (pin), version prompt và version plugin của từng môi trường dev/staging/prod vào **một hệ thống được version control** có tài liệu đi kèm. Không để rải rác trong biến môi trường, giá trị hard-code và script không có tài liệu.
+- **Theo dõi version plugin** (Q67): ghi rõ version để biết bản nào từng chạy tốt, pin version, và nâng cấp có kiểm soát.
+- **Đánh giá tác động trước khi đổi cấu hình** (Q36): prompt mới đã test ở staging vẫn phải **đánh giá tác động lên từng hệ thống downstream** và phối hợp với họ trước khi rollout.
+- **CLAUDE.md và settings.json** (Q41): commit cùng source code, thay đổi phải qua review.
+- **Requirements** (Q35): một mục tiêu kinh doanh ("giúp analyst viết memo nhanh hơn") thì bước đầu là suy ra **functional requirements** và **infrastructure requirements**.
+- **Vòng đời** (Q29): sau khi deploy là giai đoạn **vận hành và bảo trì**: monitor, xử lý sự cố, lên kế hoạch phát triển tiếp.
+
+---
+
+### 12.3 Domain 3: Claude Code
+
+- **Permission rules được gộp (merge) giữa các scope, không ghi đè nhau** (Q88). Đây là **ngoại lệ** của thứ tự ưu tiên settings. `deny` ở `.claude/settings.json` (project) **vẫn có hiệu lực** dù `.claude/settings.local.json` có `allow` cho cùng lệnh. Local settings không thể "gỡ" một rule deny.
+- **`claude --resume` khi model cũ đã bị gỡ** (Q86): bình thường phiên resume giữ model đã dùng. Nếu model đó đã ngừng hoạt động, Claude Code **chọn model theo thứ tự ưu tiên thông thường**, không báo lỗi và không ghi đè lựa chọn `/model` của bạn.
+- **Cấu hình cấp project dùng chung cả team** (Q30): `.claude/settings.json` (permissions, model mặc định, env).
+- **Chạy trong CI** (Q48): headless mode `claude -p "..."`, cấu hình permissions trong settings.json, lấy output bằng `--output-format json`.
+- **Quy tắc chung cho nhiều repo** (Q44): dùng **phân cấp CLAUDE.md**. Quy tắc chung đặt ở cấp rộng (user hoặc enterprise), quy tắc riêng đặt trong CLAUDE.md của từng repo, không chép lặp lại.
+
+---
+
+### 12.4 Domain 4: Eval, Testing, and Debugging
+
+**Chiến lược test cho ứng dụng Claude** (Q22):
+
+| Tầng | Kiểm tra cái gì |
+|---|---|
+| Unit test | Hàm thuần: parse, validate, build prompt (không gọi API thật) |
+| Integration test | Phần tích hợp Claude: request đúng không, xử lý lỗi và `stop_reason` thế nào |
+| End-to-end test | Luồng người dùng hoàn chỉnh |
+| **Eval** | **Chất lượng** output của model trên bộ dữ liệu đại diện. Chạy lại mỗi khi đổi prompt hoặc model |
+
+**Một trace tốt phải có** (Q46, Q62): input của người dùng, system prompt, lịch sử hội thoại, nội dung được retrieve, các lần gọi tool và kết quả, model/version, tham số request, response và request ID. So sánh trace **thành công** với trace **thất bại** để tìm điểm khác biệt.
+
+**Phân biệt failure mode trước khi sửa:**
+
+| Triệu chứng | Nguyên nhân có thể (phải xem trace để biết) |
+|---|---|
+| Output có thông tin không có trong input (Q62) | Hallucination, **hoặc** context cũ còn sót, retrieval sai, kết quả tool lạ, prompt injection, request dựng sai |
+| Từ chối câu hỏi hợp lệ (Q39) | Pattern trong input, cách viết system prompt, hoặc nội dung trong context gây kích hoạt |
+| JSON mất cấu trúc sau nhiều lượt (Q43) | **Format drift**: chỉ dẫn format bị "loãng" khi context dài ra |
+| Cùng input mà output khác nhau (Q46) | Khác biệt về tham số, context, hoặc tính ngẫu nhiên khi sampling |
+
+---
+
+### 12.5 Domain 5: Model Selection and Optimization
+
+- **Chọn model** (Q47, Q74, Q90):
+  - Chọn model **đáp ứng đồng thời** yêu cầu quality, latency và cost. Cải thiện một chiều thường phải đánh đổi chiều khác.
+  - **Claude Sonnet 5.5** là lựa chọn **cân bằng tốt nhất giữa tốc độ và trí tuệ**, ví dụ cho sinh code, phân tích dữ liệu, agentic tool use quy mô lớn. Opus cho năng lực cao nhất, Haiku cho nhanh và rẻ nhất.
+- **Model mới làm hỏng prompt cũ** (Q40): **điều chỉnh prompt** theo cách model mới hiểu chỉ dẫn, **chạy lại eval**, và chỉ nâng cấp khi đã hết lỗi mà vẫn giữ được phần cải thiện.
+- **Mô hình chi phí** (Q14, Q73): output **đắt hơn** input (khoảng 5×). Chi phí = số request × (input token × giá input + output token × giá output), cộng thêm hiệu ứng của caching và batch.
+- **Cache cái gì** (Q50, Q96): cache **phần prompt tĩnh lặp lại** (system prompt, tool definitions, tài liệu dùng chung). Prompt caching **không** cache câu trả lời của model. Muốn tránh gọi Claude cho câu hỏi giống nhau thì đó là bài toán khác, tự xây ở tầng ứng dụng.
+- **LLM fundamentals:**
+  - **Autoregressive** (Q24, Q95): model dự đoán **từng token kế tiếp** dựa trên prompt và các token đã sinh, nên output xuất hiện dần dần. Việc model lúc lặp lại nguyên văn prompt, lúc diễn đạt lại là **bình thường**, không phải bug.
+  - **Non-determinism** (Q53): cùng prompt có thể ra kết quả hơi khác do sampling. Ứng dụng phải được thiết kế để chịu được điều đó (validate, eval).
+  - **Temperature không liên quan đến context window** (Q58): temperature chỉ điều khiển độ ngẫu nhiên. Vượt context thì phải chia chunk, tóm tắt, hoặc dùng compaction.
+- **SDK tự retry** (Q63): SDK đã có retry mặc định cho nhiều lỗi tạm thời (kết nối, 429, 5xx). Code chỉ cần cấu hình (`max_retries`) hoặc mở rộng khi cần, không phải tự xử lý mọi lỗi.
+
+---
+
+### 12.6 Domain 6: Prompt and Context Engineering
+
+#### Prompt engineering
+
+- **"Golden rule" về độ rõ ràng** (Q98): đưa prompt cho **một đồng nghiệp ít context** và nhờ họ làm theo đúng từng chữ. Người đó bối rối chỗ nào thì Claude cũng sẽ bối rối chỗ đó.
+- **Nhiều tài liệu trong một prompt** (Q101): bọc từng tài liệu riêng để Claude trích nguồn chính xác:
+```xml
+<documents>
+  <document index="1">
+    <source>contract_A.pdf</source>
+    <document_content>...</document_content>
+  </document>
+  <document index="2">
+    <source>contract_B.pdf</source>
+    <document_content>...</document_content>
+  </document>
+</documents>
+```
+- **Vị trí chỉ dẫn** (Q72): chỉ dẫn về **hành vi và format** gom vào **system prompt**. User message chỉ chứa nội dung của người dùng.
+- **Prompt dài, mâu thuẫn, lỗi thời** (Q64): **audit** tìm chỗ trùng lặp, mâu thuẫn và lỗi thời, rồi refactor sao cho mỗi chỉ dẫn rõ ràng và chỉ xuất hiện một lần.
+- **Prompt kém với một nhóm input** (Q32): sửa prompt cho nhóm đó, **kiểm chứng bằng eval**, và tiếp tục theo dõi.
+- **Ví dụ có nhãn** (Q6, Q42): đưa vào prompt dưới dạng **few-shot / multi-shot**, nhất là cho các edge case.
+
+#### Context engineering
+
+- **Prompt engineering khác context engineering** (Q38): prompt engineering tinh chỉnh **từng prompt** để có output mong muốn. Context engineering quản lý **những gì nằm trong context** qua nhiều bước của tác vụ dài: chọn, cắt bớt, tóm tắt, cô lập.
+- **Cô lập context** (Q15): bước nào chỉ cần một phần thông tin thì chạy trong **subagent** hoặc một bước riêng, chỉ đưa vào đúng phần cần thiết.
+- **Tool output pruning** (Q51): kết quả tool chỉ cần trong chốc lát thì **xóa khỏi context** khi các bước sau không còn dùng.
+- **Hai tính năng server-side** (Q81):
+  - **Compaction**: **tự tóm tắt** phần đầu hội thoại khi gần chạm giới hạn context.
+  - **Context editing**: **tự xóa kết quả tool cũ** theo chiến lược cấu hình sẵn.
+  - Đây không phải prompt caching, token counting, batch hay Files API.
+- **Cả tài liệu hay chia chunk** (Q13): cả tài liệu giúp **suy luận xuyên các phần** tốt hơn, chia chunk giúp **trích dẫn chính xác** hơn. Chọn theo thuộc tính quan trọng nhất của use case, rồi kiểm chứng trên tài liệu thật.
+
+#### Output handling
+
+- **Validation thất bại không nên là lỗi chết** (Q7): coi đó là một **nhánh lỗi có thể phục hồi**: retry, sửa (repair), hoặc fallback, trước khi báo lỗi cho người dùng.
+- **Defensive parsing** (Q10, Q99): xử lý được field lạ, giá trị thiếu, sai kiểu dữ liệu. Khi `json.loads` lỗi, **kiểm tra `stop_reason`**: nếu là `max_tokens` thì response **chưa hoàn chỉnh**, không phải JSON hỏng.
+- **Tự tin không có nghĩa là đúng** (Q69): output trôi chảy, chắc chắn **không phải bằng chứng** là đúng sự thật. Nếu downstream coi output là dữ liệu chuẩn, phải thêm bước **validate**: đối chiếu nguồn gốc, yêu cầu trích dẫn, áp quy tắc nghiệp vụ. Giảm temperature **không** làm câu trả lời đúng hơn, chỉ làm câu trả lời sai lặp lại đều hơn.
+
+---
+
+### 12.7 Domain 7: Security and Safety
+
+- **Threat model riêng cho AI** (Q16): ngoài các mối đe dọa web truyền thống, cần thêm **prompt injection**, **rò rỉ dữ liệu** từ prompt hoặc context, **jailbreak**, và **output không an toàn** lọt qua các lớp kiểm soát.
+- **Input không đáng tin** (Q55, Q66): nội dung web, email, tài liệu phải được **validate, làm sạch**, và coi là **dữ liệu chứ không phải lệnh**. Tách khỏi chỉ dẫn tin cậy và thêm guardrail.
+- **Ranh giới dữ liệu** (Q71): xác định rõ **dữ liệu nào được phép gửi cho Claude**, và lọc thông tin nhạy cảm (số tài khoản, mật khẩu) **trước khi** gửi.
+- **PII gửi cho bên thứ ba** (Q103):
+  - ✅ **Che hoặc mã hóa** PII trước khi dữ liệu rời hệ thống, chỉ gửi những field thật sự cần.
+  - ✅ Áp dụng **cả cho log nội bộ** dùng để debug, không chỉ dữ liệu gửi ra ngoài.
+  - ✅ **Xem lại use case** của bên nhận cần field nào rồi mới quyết định gửi gì.
+  - ❌ Không đúng: "hợp đồng đã cam kết bảo mật", "nén dữ liệu là đủ", "chỉ cần báo trước cho khách".
+- **Ứng dụng multi-tenant** (Q104):
+  - ✅ Mỗi session chỉ được truy cập dữ liệu của **đúng khách hàng đã xác thực**.
+  - ✅ **Sàng lọc** nội dung đưa vào (ghi chú, tin nhắn) để phát hiện chỉ dẫn bị chèn, trước khi trả cho Claude dưới dạng tool result.
+  - ✅ **Backend kiểm tra quyền lại** trước mỗi hành động (đặt lệnh giao dịch), không tin vào phán đoán của agent.
+  - ❌ Không đúng: một credential dùng chung cho mọi khách hàng, log số tài khoản dạng plaintext.
+- **API key theo môi trường** (Q2): **mỗi môi trường một key riêng** (dev, staging, prod), để lộ key ở một môi trường không ảnh hưởng các môi trường khác.
+- **HIPAA** (Q105): tổ chức đã bật HIPAA mà gửi request có tính năng không đủ điều kiện (ví dụ code execution khi chưa có ZDR) thì API trả **400** kèm danh sách tính năng không hợp lệ. Cách sửa: **bỏ tính năng đó**, chỉ dùng các tính năng có trong bảng đủ điều kiện HIPAA.
+
+#### Hooks: chi tiết cấu hình
+
+- **Chỉ đặt hook cho hành động rủi ro cao** (Q18), như thao tác phá hủy hay truy cập dữ liệu nhạy cảm. Hook chạy cho **mọi** hành động sẽ làm agent chậm vô ích.
+- **Thứ tự ưu tiên khi nhiều hook trả về quyết định khác nhau** (Q106): **`deny` > `defer` > `ask` > `allow`**.
+- `PostToolUse` chạy **sau** khi tool đã chạy, nên **không chặn** được tool. Muốn chặn thì dùng `PreToolUse`.
+- Hook **async** không thể chặn, sửa thao tác, hay chèn context.
+- **Cách hiểu `matcher`** (Q107):
+  - Chỉ gồm chữ, số, `_`, `-`, khoảng trắng, `,`, `|` thì là **tên tool chính xác hoặc danh sách**, ví dụ `Edit|Write`.
+  - Có ký tự khác (như `.` hay `*`) thì được hiểu là **JavaScript regex, khớp bất kỳ vị trí nào** trong tên tool (không neo đầu cuối). Ví dụ `Bash|Edit.*` khớp `Bash`, `Edit` **và** `NotebookEdit`.
+- **Scope**: `.claude/settings.local.json` được gitignore, chỉ dùng cá nhân, **không** dùng để chia sẻ hook cho team. **Managed policy** áp dụng toàn tổ chức và project không ghi đè được.
+
+---
+
+### 12.8 Domain 8: Tools and MCPs
+
+- **Mô tả tool rất quan trọng** (Q11): model dựa vào **description** để quyết định **khi nào** gọi tool và phân biệt các tool giống nhau. Đừng xóa description chỉ vì tên tool đã rõ.
+- **Model truyền tham số sai** (Q17, Q100):
+  - ✅ Giữ schema **chặt**, validate trước khi gọi service, trả `tool_result` với **`is_error: true` nêu rõ field sai hoặc thiếu** để Claude tự sửa.
+  - ✅ Thêm **`strict: true`** vào tool definition.
+  - ✅ Viết **description** rõ hơn về field bắt buộc.
+  - ❌ Nới lỏng schema, cho field thành optional, tự điền `null`, kết thúc session.
+- **Thực hành tốt khi viết custom tool** (Q61): schema rõ ràng, description nói rõ **khi nào nên gọi**, và xử lý lỗi của service bên ngoài (timeout, dữ liệu sai) thành kết quả có cấu trúc.
+- **Chọn cơ chế mở rộng** (Q3, Q4, Q56, Q75, Q109, Q110):
+
+| Nhu cầu | Chọn |
+|---|---|
+| Built-in tool đáp ứng được | **Built-in tool** (Q110) |
+| Built-in tool gần đủ nhưng thiếu một tính năng | Xét xem **mở rộng được không**, hay đáng viết custom tool (Q3) |
+| Một hành động cụ thể cho riêng một app | **Custom tool** |
+| Kết nối một service (REST nội bộ) **dùng chung cho nhiều app**, bảo trì độc lập | **MCP server** (Q56) |
+| Đóng gói **quy trình và kiến thức** (prompt + script + dữ liệu), model nạp khi cần | **Skill** (Q4) |
+| Gói skills + agents + hooks + MCP để **phân phối cho nhiều team** | **Plugin** (Q89) |
+
+- **Xây và deploy MCP server** (Q65): định nghĩa rõ **resources, tools, prompts**, chọn transport phù hợp (stdio cho local, Streamable HTTP cho remote, Q52), rồi deploy ở nơi các ứng dụng kết nối được.
+- **Cấu trúc plugin** (Q89):
+```
+my-plugin/
+├── .claude-plugin/plugin.json   ← metadata (bắt buộc)
+├── skills/
+├── agents/
+├── hooks/
+└── .mcp.json                    ← khai báo MCP server
+```
+  Nạp vào dự án qua option `plugins` (Agent SDK) hoặc `/plugin install` (Claude Code), không cần chép file vào từng dự án.
 
 ---
 

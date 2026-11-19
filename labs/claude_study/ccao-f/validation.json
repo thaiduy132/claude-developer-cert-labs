@@ -1,0 +1,10 @@
+{
+  "exam": "ccao-f",
+  "questions": 169,
+  "pages": 183,
+  "pdf_bytes": 443324,
+  "question_types": {
+    "single_choice": 127,
+    "multiple_choice": 42
+  }
+}

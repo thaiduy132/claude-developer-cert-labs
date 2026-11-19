@@ -1,0 +1,12 @@
+{
+  "exam": "ccar-p",
+  "questions": 166,
+  "pages": 249,
+  "pdf_bytes": 554383,
+  "question_types": {
+    "multiple_choice": 58,
+    "single_choice": 98,
+    "true_false": 6,
+    "matching": 4
+  }
+}
