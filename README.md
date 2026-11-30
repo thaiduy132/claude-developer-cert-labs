@@ -5,6 +5,8 @@
 | [CCDV-F_Study_Guide.md](CCDV-F_Study_Guide.md) | Tài liệu ôn tập 8 domain |
 | [Domain2_Practice.md](Domain2_Practice.md) | 40 câu luyện tập Domain 2 (Applications and Integration), có đáp án |
 | [labs/LAB_GUIDE.md](labs/LAB_GUIDE.md) | 13 bài lab Python thực hành từng bước |
+| [labs/claude_study/ccar-f/domain_notes/](labs/claude_study/ccar-f/domain_notes/README.md) | Kiến thức CCAR-F chi tiết cho 5 domain (giải thích từng bullet, sample question, exercise, bẫy đề) |
+| [.claude/skills/ccar-f-guide/](.claude/skills/ccar-f-guide/SKILL.md) | Skill `/ccar-f-guide`: hỏi đáp CCAR-F Exam Guide, mỗi domain do một subagent `ccar-f-domain-N` trong [.claude/agents/](.claude/agents/) phụ trách |
 
 ## Chạy lab
 
